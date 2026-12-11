@@ -1,165 +1,170 @@
 <!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Pitch Your MVP · DF Labs</title>
-<meta name="description" content="Materi sesi pitch · Workshop Gotong Royong Desa Berdaya · Demo Day, 12 Desember 2026">
+<meta name="description" content="Materi sesi pitch, Workshop & Mini Hackathon Gotong Royong Desa Berdaya. Demo Day, 12 Desember 2026.">
 <style>
 @font-face{font-family:Sch;src:url(fonts/Schibsted.ttf);font-weight:400 900}
-@font-face{font-family:News;src:url(fonts/Newsreader-Italic.ttf);font-style:italic;font-weight:200 800}
 @font-face{font-family:Plex;src:url(fonts/PlexMono.ttf);font-weight:400}
 @font-face{font-family:Plex;src:url(fonts/PlexMono-Medium.ttf);font-weight:500}
-:root{--bg:#F2F2F2;--ink:#112D69;--ai:#2C4592;--mute:#556892;--dim:#98A3BB;--faint:#D0D4DD;--ease:cubic-bezier(.65,0,.3,1)}
-html,body{margin:0;height:100%;background:#EFF1F4;overflow:hidden}
-.tex{position:absolute;inset:0;z-index:0;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .07 0 0 0 0 .18 0 0 0 0 .41 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E"),radial-gradient(rgba(44,69,146,.20) 1.3px,transparent 1.6px),radial-gradient(ellipse at 50% 40%,rgba(255,255,255,.75),rgba(255,255,255,0) 70%),linear-gradient(160deg,#F5F5F3 0%,#EEF0F4 100%);background-size:240px 240px,32px 32px,100% 100%,100% 100%;background-position:0 0,16px 16px,0 0,0 0}
-#st{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;background:var(--bg);overflow:hidden;font-family:Sch,sans-serif;color:var(--ink)}
-em{font-family:News;font-style:italic;font-weight:400;letter-spacing:-.01em;color:var(--ai)}
-.hdr{position:absolute;left:64px;right:64px;top:46px;display:flex;justify-content:space-between;z-index:9;font:400 14px Plex,monospace;letter-spacing:.16em;color:var(--mute);text-transform:uppercase;transition:opacity 1s}
-.prog{position:absolute;left:0;bottom:0;height:4px;background:var(--ai);z-index:22;transition:width .8s var(--ease)}
-/* hero */
-.hero{position:absolute;inset:0;z-index:12;opacity:0;transition:opacity 1s var(--ease);pointer-events:none;background:radial-gradient(ellipse 70% 70% at 50% 45%,rgba(242,242,242,.96) 55%,rgba(242,242,242,.6) 100%)}
-.hero.on{opacity:1}
-.hero .top{position:absolute;left:96px;right:96px;top:70px;display:flex;justify-content:space-between;align-items:center}
-.hero .top img{height:34px}
-.hero .top span{font:400 14px Plex;letter-spacing:.3em;color:var(--mute)}
-.hero .q{position:absolute;left:0;right:0;top:290px;text-align:center}
-.hero .q .k{font:500 15px Plex;letter-spacing:.36em;color:var(--ai)}
-.hero .q .t{font:500 132px/1 Sch;letter-spacing:-.05em;margin-top:30px}
-.hero .q .s{font:400 32px/1.4 Sch;color:var(--mute);margin:48px auto 0;max-width:1100px}
-.hero .hint{position:absolute;left:0;right:0;bottom:70px;text-align:center;font:400 14px Plex;letter-spacing:.3em;color:var(--dim)}
+:root{
+ --malam:#112D69;   /* navy ground */
+ --dalam:#0A1C47;   /* deep shadow navy */
+ --tulis:#4A6CE0;   /* bright batik blue */
+ --sore:#8FA6EE;    /* soft blue, small text on navy */
+ --langit:#C9D2EC;  /* body text on navy */
+ --kertas:#F2EEE4;  /* paper */
+ --ease:cubic-bezier(.65,0,.3,1)}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--dalam);font-family:Sch,system-ui,sans-serif;color:var(--kertas)}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;background:var(--malam);overflow:hidden}
+.s{position:absolute;inset:0;padding:120px 150px 150px;opacity:0;visibility:hidden;transition:opacity .55s var(--ease),visibility 0s .55s}
+.s.on{opacity:1;visibility:visible;transition:opacity .55s var(--ease),visibility 0s}
+p,h1,h2,h3{margin:0}
+/* type scale */
+.kick{font:500 26px/1.3 Sch;color:var(--sore)}
+.h1{font:900 104px/.98 Sch;letter-spacing:-.045em;color:var(--kertas);max-width:1300px}
+.h1.m{font-size:88px}
+.lead{font:500 34px/1.42 Sch;color:var(--langit);max-width:1080px;margin-top:34px}
+.note{font:500 24px/1.45 Sch;color:var(--sore);margin-top:28px;max-width:1100px}
+code.i{font:500 .85em Plex;color:var(--kertas);background:rgba(201,210,236,.12);padding:2px 10px;border-radius:6px}
+/* rows */
+.rows{margin-top:56px;max-width:1240px;border-top:2px solid rgba(201,210,236,.22)}
+.row{display:grid;grid-template-columns:300px 1fr;gap:40px;padding:26px 0;border-bottom:2px solid rgba(201,210,236,.22)}
+.row b{font:800 38px/1.15 Sch;letter-spacing:-.03em;color:var(--kertas)}
+.row span{font:500 30px/1.4 Sch;color:var(--langit)}
+/* kawung */
+.kw .pt{fill:none;stroke:#3D5BB5;stroke-width:3;transition:fill .7s var(--ease),stroke .7s}
+.kw .sd{fill:none;stroke:#3D5BB5;stroke-width:2.5}
+.kw .pt.on{fill:var(--tulis);stroke:var(--tulis)}
+.kw .sd.on{fill:var(--malam);stroke:none}
+.kw .pt.cur{fill:var(--kertas);stroke:var(--kertas)}
+.kw .sd.cur{fill:var(--tulis);stroke:none}
+.kw .ct{fill:#3D5BB5}.kw .ct.on{fill:var(--kertas)}
+.kw text{font-family:Sch;fill:var(--langit)}
+.s.on .kw .pt.cur{animation:bloom 1s var(--ease) .25s both}
+@keyframes bloom{from{fill:var(--malam);stroke:#3D5BB5}to{fill:var(--kertas);stroke:var(--kertas)}}
+/* cover */
+.pill{display:inline-flex;align-items:center;gap:26px;padding:16px 32px;background:#fff;border-radius:999px;box-shadow:8px 8px 0 var(--tulis)}
+.pill img{height:30px;display:block}
+.pill span{font:700 19px/1.2 Sch;color:var(--malam)}
+.cover .h0{font:900 236px/.84 Sch;letter-spacing:-.06em;color:var(--kertas);margin-top:150px}
+.cover .h0 span{display:block;color:var(--tulis)}
+.cover .lead{font-size:40px;margin-top:46px}
+.cover .meta{position:absolute;left:150px;bottom:110px;font:500 26px/1.5 Sch;color:var(--sore)}
+.cover .meta b{color:var(--kertas);font-weight:700}
+.cover .kw{position:absolute;right:-170px;top:110px}
+/* chat */
+.chat{margin-top:64px;display:flex;flex-direction:column;gap:26px;max-width:1300px}
+.bu{align-self:flex-start;max-width:900px;background:var(--kertas);color:var(--malam);font:600 36px/1.35 Sch;padding:26px 34px;border-radius:30px 30px 30px 6px}
+.ba{align-self:flex-end;max-width:1040px;background:var(--tulis);color:#fff;font:600 36px/1.4 Sch;padding:26px 34px;border-radius:30px 30px 6px 30px}
+.ba u{text-decoration:underline wavy var(--kertas) 3px;text-underline-offset:9px}
 /* map */
-#cam{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;transition:transform 1.6s var(--ease),opacity 1s;z-index:2}
-#cam svg{position:absolute;left:0;top:0;overflow:visible}
-#cam text{paint-order:stroke;stroke:#F2F2F2;stroke-width:7px;stroke-linejoin:round}
-.e{transition:opacity .9s var(--ease)}
-#cam.fx .e{opacity:.13}#cam.fx .e.lit{opacity:1}
-.ln{fill:none;stroke:var(--ink);stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
-.lb{fill:none;stroke:var(--ai);stroke-width:4;stroke-dasharray:3 14;stroke-linecap:round}
-.zr{fill:rgba(255,255,255,.35);stroke:var(--ai);stroke-width:2;stroke-dasharray:6 9}
-.zk{font:500 16px Plex;letter-spacing:.28em;fill:var(--ai)}
-.zs{font:400 16px Plex;letter-spacing:.14em;fill:var(--dim)}
-.sc{fill:#F2F2F2;stroke:var(--ink);stroke-width:5;transition:fill .5s,stroke .5s}
-.cur .sc{fill:var(--ai);stroke:var(--ai)}
-.sh{fill:none;stroke:var(--ai);stroke-width:2;opacity:0;transition:opacity .5s}.cur .sh{opacity:.45}
-.sn{font:500 13px Plex;letter-spacing:.22em;fill:var(--dim)}
-.sl{font:500 27px Sch;fill:var(--ink);letter-spacing:-.015em}
-.cur .sl{fill:var(--ai)}
-.su{font:400 17px Sch;fill:var(--mute)}
-.lbl{font:italic 400 34px News;fill:var(--ai)}
-/* panel */
-#pn{position:absolute;z-index:5;opacity:0;transform:translateY(14px);transition:opacity .8s var(--ease),transform .8s var(--ease);pointer-events:none}
-#pn::before{content:'';position:absolute;left:-140px;right:-140px;top:-120px;bottom:-120px;z-index:-1;background:radial-gradient(ellipse 60% 60% at 50% 50%,rgba(242,242,242,.97) 62%,rgba(242,242,242,0) 100%)}
-#pn.on{opacity:1;transform:none;transition-delay:.6s}
-#pn .k{font:500 15px Plex;letter-spacing:.28em;color:var(--ai);text-transform:uppercase}
-#pn .k span{color:var(--dim);margin-right:14px}
-#pn .h{font:500 60px/1.08 Sch;letter-spacing:-.04em;margin-top:22px}
-#pn .b{font:400 27px/1.5 Sch;color:var(--mute);margin-top:26px}
-#pn .rr{display:grid;grid-template-columns:190px 1fr;gap:26px;border-top:1px solid var(--faint);padding:20px 0}
-#pn .rws{margin-top:34px}
-#pn .rr:last-child{border-bottom:1px solid var(--faint)}
-#pn .rr b{font:500 27px/1.3 Sch;letter-spacing:-.02em}
-#pn .rr span{font:400 23px/1.45 Sch;color:var(--mute)}
-#pn .rws.w .rr b{font-size:40px;letter-spacing:-.04em;line-height:1.05}
-#pn .ex{margin-top:32px;padding:24px 28px;background:#fff;box-shadow:0 0 0 1px var(--faint)}
-#pn .ex i{display:block;font:500 13px Plex;font-style:normal;letter-spacing:.24em;text-transform:uppercase;color:var(--ai);margin-bottom:10px}
-#pn .ex p{margin:0;font:400 25px/1.45 Sch;color:var(--ink)}
-#pn .ck{margin-top:22px;font:400 22px/1.5 Sch;color:var(--mute)}
-#pn .ck i{font:500 13px Plex;font-style:normal;letter-spacing:.24em;text-transform:uppercase;color:var(--dim);margin-right:12px}
-#pn .ck code{font:500 19px Plex;color:var(--ink);background:#fff;box-shadow:0 0 0 1px var(--faint);padding:2px 8px}
-.chat{margin-top:30px;display:flex;flex-direction:column;gap:16px}
-.bu{align-self:flex-end;max-width:620px;background:var(--ink);color:#fff;font:400 26px/1.4 Sch;padding:18px 24px;border-radius:22px 22px 4px 22px}
-.ba{align-self:flex-start;max-width:680px;background:#fff;box-shadow:0 0 0 1px var(--faint);font:400 24px/1.45 Sch;padding:18px 24px;border-radius:22px 22px 22px 4px}
-.src{margin-top:22px;font:400 15px/1.5 Plex;letter-spacing:.04em;color:var(--dim)}
-.stt{display:flex;gap:40px;margin-top:30px}.stt div{flex:1;border-top:3px solid var(--ai);padding-top:16px}
-.stt b{display:block;font:500 72px/1 Sch;letter-spacing:-.04em;color:var(--ink)}.stt b small{font-size:28px;letter-spacing:0}
-.stt span{display:block;margin-top:10px;font:400 21px/1.4 Sch;color:var(--mute)}
+.map .kw{position:absolute;right:30px;top:230px}
+.map .lead{max-width:760px}
+/* numbers */
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:80px;max-width:1500px}
+.nums div{border-top:6px solid var(--tulis);padding-top:26px}
+.nums b{display:block;font:900 200px/.82 Sch;letter-spacing:-.06em;color:var(--kertas)}
+.nums b small{font-size:44px;letter-spacing:-.02em;margin-left:12px;color:var(--sore)}
+.nums span{display:block;margin-top:22px;font:500 30px/1.35 Sch;color:var(--langit)}
+/* rubric */
+.bar{display:flex;gap:8px;margin-top:80px;height:150px;max-width:1620px}
+.bar div{display:flex;align-items:flex-end;padding:0 0 20px 24px;font:900 64px/1 Sch;letter-spacing:-.04em}
+.legend{display:flex;gap:8px;max-width:1620px;margin-top:22px}
+.legend p{font:500 27px/1.35 Sch;color:var(--langit);padding-left:24px;padding-right:12px}
+.src{position:absolute;left:150px;bottom:110px;font:500 22px Sch;color:var(--sore)}
+/* honesty */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:70px;max-width:1500px}
+.duo div{padding:46px 48px;min-height:300px}
+.duo .solid{background:var(--kertas);color:var(--malam);box-shadow:12px 12px 0 var(--tulis)}
+.duo .dash{border:4px dashed var(--sore)}
+.duo b{display:block;font:900 58px/1 Sch;letter-spacing:-.04em}
+.duo span{display:block;margin-top:24px;font:500 32px/1.4 Sch}
+.duo .solid span{color:#2C4592}.duo .dash span{color:var(--langit)}
+/* divider */
+.div .step{font:500 30px Sch;color:var(--sore);margin-top:170px}
+.div .big{font:900 260px/.85 Sch;letter-spacing:-.065em;color:var(--kertas);margin-top:26px}
+.div .lead{max-width:860px}
+.div .kw{position:absolute;right:110px;top:140px}
 /* feature → benefit */
-.fm{margin-top:34px}
-.fr{display:grid;grid-template-columns:1fr 40px 1fr;gap:14px;align-items:center;padding:16px 0;border-top:1px solid var(--faint)}
-.fr:last-child{border-bottom:1px solid var(--faint)}
-.fr.hd{border:0;padding-bottom:6px}.fr.hd span{font:500 14px Plex;letter-spacing:.24em;color:var(--ai)}
-.fr code{font:400 19px/1.4 Plex;color:var(--ink);background:#fff;box-shadow:0 0 0 1px var(--faint);padding:10px 12px}
-.fr .ar2{font:500 26px Sch;color:var(--ai);text-align:center}
-.fr b{font:500 24px/1.35 Sch;letter-spacing:-.02em;color:var(--ink)}
-/* checklist */
-.cl{margin-top:30px}
-.ci{display:flex;align-items:center;gap:18px;padding:11px 0;border-top:1px solid var(--faint);font:400 23px/1.35 Sch;color:var(--ink)}
-.ci:last-child{border-bottom:1px solid var(--faint)}
-.ci::before{content:'';flex:none;width:22px;height:22px;border:2.5px solid var(--ai);border-radius:4px}
+.fb{margin-top:64px;max-width:1500px}
+.fb .r{display:grid;grid-template-columns:560px 90px 1fr;align-items:center;padding:26px 0;border-bottom:2px solid rgba(201,210,236,.22)}
+.fb .r:first-child{border-top:2px solid rgba(201,210,236,.22)}
+.fb .f{font:500 25px/1.35 Plex;color:var(--langit);border:2px solid rgba(201,210,236,.4);padding:14px 20px;justify-self:start}
+.fb svg{justify-self:center}
+.fb .m{font:800 38px/1.2 Sch;letter-spacing:-.03em;color:var(--kertas)}
+.fb .hd{display:grid;grid-template-columns:560px 90px 1fr;font:500 24px Sch;color:var(--sore);margin-bottom:14px}
+/* five slides */
+.five{display:flex;gap:26px;margin-top:64px;align-items:center}
+.five i{width:200px;height:113px;border:4px solid var(--kertas);display:block;position:relative}
+.five i:nth-child(-n+5){background:rgba(242,238,228,.06)}
+.five i.x{border-color:#3D5BB5;border-style:dashed}
+.five i.x::before,.five i.x::after{content:'';position:absolute;left:50%;top:50%;width:150px;height:4px;background:#3D5BB5;transform:translate(-50%,-50%) rotate(30deg)}
+.five i.x::after{transform:translate(-50%,-50%) rotate(-30deg)}
+.five em{font:500 26px Sch;font-style:normal;color:var(--sore);margin-left:14px}
+/* evidence */
+.ev{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin-top:70px;max-width:1620px}
+.ev div{background:var(--kertas);color:var(--malam);padding:36px 40px 40px;box-shadow:12px 12px 0 var(--tulis)}
+.ev div:nth-child(2){transform:translateY(34px)}.ev div:nth-child(3){transform:translateY(68px)}
+.ev b{display:block;font:900 52px/1 Sch;letter-spacing:-.04em}
+.ev span{display:block;margin-top:20px;font:500 29px/1.4 Sch;color:#2C4592}
 /* prompt */
-.pbx{margin-top:28px;background:#fff;box-shadow:0 0 0 1px var(--faint),0 22px 50px rgba(17,45,105,.12);pointer-events:auto}
-.pbx .bar{display:flex;justify-content:space-between;align-items:center;padding:14px 18px 14px 26px;border-bottom:1px solid var(--faint)}
-.pbx .bar span{font:500 14px Plex;letter-spacing:.2em;color:var(--dim);text-transform:uppercase}
-.cp{font:500 14px Plex;letter-spacing:.2em;text-transform:uppercase;color:#fff;background:var(--ink);border:0;padding:12px 20px;cursor:pointer;transition:background .2s}
-.cp:hover{background:var(--ai)}.cp.ok{background:var(--ai)}
-.pbx pre{margin:0;padding:22px 26px 26px;max-height:770px;overflow:auto;white-space:pre-wrap;font:400 16px/1.48 Plex;color:var(--ink)}
-/* nav */
-#dots{position:fixed;right:3.2vw;bottom:3.6vh;display:flex;align-items:center;z-index:40}
-#dots i{box-sizing:content-box;width:6px;height:6px;border-radius:50%;padding:7px 3.5px;background-clip:content-box;background-color:var(--faint);cursor:pointer;transition:transform .2s}
-#dots i:hover{background-color:var(--ink);transform:scale(1.6)}
-#dots i.c{width:9px;height:9px}
-#dots i.gap{margin-left:14px}
-#dots i.dn{background-color:var(--dim)}
-#dots i.a{background-color:var(--ink)}
-#tip{position:fixed;right:3.2vw;bottom:calc(3.6vh + 30px);z-index:41;font:500 12px Plex;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);background:#fff;border:1px solid var(--faint);padding:7px 12px;white-space:nowrap;opacity:0;transition:opacity .15s;pointer-events:none}
-#tip b{font-weight:500;color:var(--dim);margin-right:10px}
-.still *{transition:none!important;animation:none!important}
+.pr{display:grid;grid-template-columns:470px 1fr;gap:70px;padding:100px 120px 140px 150px}
+.pr .h1{font-size:80px}
+.pr .lead{font-size:29px;margin-top:28px}
+.card{background:var(--kertas);color:var(--malam);box-shadow:14px 14px 0 var(--tulis);display:flex;flex-direction:column;max-height:840px;align-self:start}
+.card .top{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:18px 20px 18px 34px;border-bottom:2px solid #DCD6C6}
+.card .top span{font:500 22px Sch;color:#3E5484}
+.cp{font:700 22px Sch;color:var(--kertas);background:var(--malam);border:0;border-radius:999px;padding:16px 30px;cursor:pointer;transition:background .2s}
+.cp:hover{background:#2C4592}.cp.ok{background:var(--tulis)}
+.card pre{margin:0;padding:26px 34px 30px;overflow:auto;white-space:pre-wrap;font:400 17px/1.5 Plex;color:var(--malam)}
+/* checklist */
+.cl{display:grid;grid-template-columns:1fr 1fr;gap:0 60px;margin-top:56px;max-width:1620px}
+.cl button{all:unset;cursor:pointer;display:flex;align-items:center;gap:22px;padding:20px 6px;border-bottom:2px solid rgba(201,210,236,.22);font:600 29px/1.3 Sch;color:var(--langit)}
+.cl button::before{content:'';flex:none;width:34px;height:34px;border:3px solid var(--sore);border-radius:8px;transition:background .2s}
+.cl button[aria-pressed=true]{color:var(--kertas)}
+.cl button[aria-pressed=true]::before{background:var(--tulis) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/26px no-repeat;border-color:var(--tulis)}
+.cl button:focus-visible,.nav button:focus-visible,.cp:focus-visible{outline:4px solid var(--sore);outline-offset:4px}
+#cnt{display:inline-block;margin-left:26px;vertical-align:middle;font:800 32px/1 Sch;letter-spacing:0;background:var(--tulis);color:#fff;padding:12px 22px;border-radius:999px}
+/* close */
+.close{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-top:0}
+.close .h1{font-size:112px;max-width:1500px;margin-top:56px}
+.close .lead{max-width:1100px}
+/* chrome */
+.ui{position:absolute;left:150px;right:120px;bottom:44px;display:flex;align-items:center;justify-content:space-between;z-index:5;transition:opacity .4s}
+.ui .where{display:flex;align-items:center;gap:20px;font:500 22px Sch;color:var(--sore)}
+.ui .where b{color:var(--kertas);font-weight:700}
+.nav{display:flex;gap:14px}
+.nav button{width:64px;height:64px;border-radius:50%;border:2px solid rgba(201,210,236,.4);background:transparent;cursor:pointer;display:grid;place-items:center;transition:background .2s,border-color .2s}
+.nav button:hover{background:rgba(201,210,236,.12);border-color:var(--langit)}
+.nav button:disabled{opacity:.3;cursor:default}
+.prog{position:absolute;left:0;bottom:0;height:6px;background:var(--tulis);z-index:6;transition:width .6s var(--ease)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style></head><body>
-<div id="st">
- <div class="tex"></div>
- <div class="hdr" id="hd"><span>Sesi Pitch &nbsp;·&nbsp; Demo Day</span><span id="hr"></span></div>
- <div id="cam"></div>
- <div id="pn"></div>
- <div class="hero" id="hero">
-  <div class="top"><img src="assets/df-logo.png" alt="DF Labs"><span>WORKSHOP GOTONG ROYONG DESA BERDAYA · DEMO DAY</span></div>
-  <div class="q"><div class="k">SESI PITCH</div><div class="t">Pitch your MVP,<br><em>biar produkmu bicara.</em></div>
-  <div class="s">Pakai AI untuk menceritakan solusi yang sudah kalian bangun: jujur, jelas, dan siap dinilai juri.</div></div>
-  <div class="hint">TEKAN → ATAU KLIK UNTUK MULAI</div>
- </div>
+<div id="stage"><div id="slides"></div>
+ <div class="ui" id="ui"><div class="where"><span id="mk"></span><span><b id="sec"></b>&ensp;<span id="num"></span></span></div>
+  <div class="nav"><button id="pv" aria-label="Slide sebelumnya"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#F2EEE4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button id="nx" aria-label="Slide berikutnya"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#F2EEE4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
  <div class="prog" id="pg"></div>
 </div>
-<div id="dots"></div><div id="tip"></div>
 <script>
 (()=>{
 const $=id=>document.getElementById(id);
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-// ---------- map ----------
-const Y0=560;
-const ST={s1:[700,Y0,'01','Pahami','baca apa adanya'],s2:[1060,Y0,'02','Narasi','fitur jadi manfaat'],
- s3:[1420,Y0,'03','Deck','maks. 5 slide'],s4:[1780,Y0,'04','Latihan','juri versi AI']};
-function mapSVG(){
- let s='<svg width="1920" height="1080">';
- // zones
- s+='<g class="e" data-id="zp"><rect class="zr" x="580" y="400" width="240" height="340" rx="30"/><text class="zk" x="604" y="432">MODE PLAN</text><text class="zs" x="604" y="458">hanya membaca</text></g>';
- s+='<g class="e" data-id="zb"><rect class="zr" x="940" y="400" width="960" height="340" rx="30"/><text class="zk" x="964" y="432">MODE BUILD</text><text class="zs" x="964" y="458">hanya menulis ke folder pitch/</text></g>';
- s+='<g class="e" data-id="zj"><rect class="zr" x="2100" y="380" width="330" height="380" rx="30"/><text class="zk" x="2124" y="412">SHOWCASE</text><text class="zs" x="2124" y="438">10 menit per tim</text></g>';
- // route
- s+='<path class="ln e" data-id="t1" d="M410 '+Y0+' H700"/>';
- s+='<path class="ln e" data-id="t2" d="M700 '+Y0+' H1060"/>';
- s+='<path class="ln e" data-id="t3" d="M1060 '+Y0+' H1420"/>';
- s+='<path class="ln e" data-id="t4" d="M1420 '+Y0+' H1780"/>';
- s+='<path class="ln e" data-id="t5" d="M1780 '+Y0+' H2185"/>';
- // evidence path: Build Day history → deck
- s+='<path class="lb e" data-id="bukti" d="M370 600 V820 Q370 860 410 860 H1380 Q1420 860 1420 820 V740"/>';
- s+='<g class="e" data-id="bukti2"><text class="lbl" x="560" y="912">riwayat Build Day → bukti penggunaan AI</text></g>';
- // fallback path
- s+='<path class="lb e" data-id="cad" d="M700 400 C700 270 760 236 900 236 H1640 C1740 236 1780 270 1780 400"/>';
- s+='<g class="e" data-id="cad2"><text class="lbl" x="1000" y="212">kredit habis? lanjut di Gemini</text></g>';
- // start node
- s+='<g class="e" data-id="start"><rect x="330" y="'+(Y0-40)+'" width="80" height="80" rx="18" fill="#fff" stroke="#112D69" stroke-width="5"/>'+
-  '<path d="M350 '+Y0+' l14 14 l26 -28" fill="none" stroke="#2C4592" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>'+
-  '<text class="sn" x="370" y="'+(Y0-66)+'" text-anchor="middle">BUILD DAY</text><text class="sl" x="370" y="'+(Y0+86)+'" text-anchor="middle">Solusi jadi</text></g>';
- // end node: the stage screen
- s+='<g class="e" data-id="end"><rect x="2185" y="505" width="160" height="110" rx="10" fill="#fff" stroke="#112D69" stroke-width="5"/>'+
-  '<line x1="2265" y1="615" x2="2265" y2="640" stroke="#112D69" stroke-width="5"/><line x1="2230" y1="642" x2="2300" y2="642" stroke="#112D69" stroke-width="5" stroke-linecap="round"/>'+
-  '<text x="2265" y="572" text-anchor="middle" font-family="Sch" font-weight="500" font-size="32" letter-spacing="-1" fill="#2C4592">5′ + 5′</text>'+
-  '<text class="sn" x="2265" y="484" text-anchor="middle">DEMO DAY</text><text class="sl" x="2265" y="690" text-anchor="middle">Showcase</text></g>';
- // stations
- for(const id in ST){const [x,y,n,l,u]=ST[id];
-  s+='<g class="e st" data-id="'+id+'"><circle class="sh" cx="'+x+'" cy="'+y+'" r="32"/><circle class="sc" cx="'+x+'" cy="'+y+'" r="16"/>'+
-   '<text class="sn" x="'+x+'" y="'+(y-74)+'" text-anchor="middle">'+n+'</text><text class="sl" x="'+x+'" y="'+(y-40)+'" text-anchor="middle">'+l+'</text><text class="su" x="'+x+'" y="'+(y+54)+'" text-anchor="middle">'+u+'</text></g>'}
- return s+'</svg>'}
-$('cam').innerHTML=mapSVG();
-const camT=([cx,cy,s,sx])=>'translate('+(sx-cx*s)+'px,'+(540-cy*s)+'px) scale('+s+')';
+const STN=['Pahami','Narasi','Deck','Latihan'];
 
-// ---------- prompts ----------
+/* kawung: four petals around a centre. petal i = step i, centre = showcase.
+   st: array of 4 states ('', 'on', 'cur'); c: centre lit; L: show labels */
+function kawung(size,st,c,L){
+ const A=[-135,-45,45,135];const vb=L?'-190 -140 380 290':'-130 -130 260 260',hh=L?Math.round(size*290/380):size;
+ let s='<svg class="kw" width="'+size+'" height="'+hh+'" viewBox="'+vb+'" aria-hidden="true">';
+ A.forEach((a,i)=>{const k=st[i]||'';
+  s+='<g transform="rotate('+a+')"><ellipse class="pt '+k+'" cx="52" cy="0" rx="46" ry="27"/><ellipse class="sd '+k+'" cx="36" cy="0" rx="9" ry="4.5"/></g>'});
+ s+='<path class="ct'+(c?' on':'')+'" d="M0 -14 L4 -4 L14 0 L4 4 L0 14 L-4 4 L-14 0 L-4 -4Z"/>';
+ if(L){const P=[[-96,-104,'end'],[96,-104,'start'],[96,96,'start'],[-96,96,'end']];
+  P.forEach(([x,y,t],i)=>{s+='<text x="'+x+'" y="'+y+'" text-anchor="'+t+'" font-size="8" fill="#8FA6EE">Langkah '+(i+1)+'</text><text x="'+x+'" y="'+(y+18)+'" text-anchor="'+t+'" font-size="17" font-weight="800" fill="#F2EEE4">'+STN[i]+'</text>'});
+  s+='<text x="0" y="132" text-anchor="middle" font-size="12" font-weight="800" fill="#F2EEE4">Showcase ada di tengah</text>'}
+ return s+'</svg>'}
+const upto=(n,cur)=>[0,1,2,3].map(i=>i<n?'on':i==n&&cur?'cur':'');
+
 const PR=[
 `Kamu adalah ahli strategi produk untuk solusi digital di desa.
 
@@ -244,123 +249,123 @@ Tinjau pitch/narasi.md, pitch/naskah.md, dan solusi di folder ini.
 Jangan mengarang bukti atau pencapaian. Simpan hasil poin 1 dan 2
 di pitch/latihan-juri.md.`];
 
-// ---------- panel ----------
-const R=(a,c)=>'<div class="rws'+(c?' '+c:'')+'">'+a.map(([x,y])=>'<div class="rr"><b>'+x+'</b><span>'+y+'</span></div>').join('')+'</div>';
-const EX=(l,t)=>'<div class="ex"><i>'+l+'</i><p>'+t+'</p></div>';
-const K=(n,t)=>'<div class="k">'+(n?'<span>'+n+'</span>':'')+t+'</div>';
-const H=t=>'<div class="h">'+t+'</div>';
-const CK=(l,t)=>'<div class="ck"><i>'+l+'</i>'+t+'</div>';
-const SRC=t=>'<div class="src">'+t+'</div>';
-const PB=(i,t,m)=>K('Prompt '+(i+1),t)+'<div class="pbx"><div class="bar"><span>'+m+'</span><button class="cp" data-i="'+i+'">Salin</button></div><pre>'+esc(PR[i])+'</pre></div>';
-const FM=r=>'<div class="fm"><div class="fr hd"><span>FITUR</span><span></span><span>MANFAAT BAGI WARGA</span></div>'+
- r.map(([a,b])=>'<div class="fr"><code>'+a+'</code><span class="ar2">→</span><b>'+b+'</b></div>').join('')+'</div>';
-const CL=a=>'<div class="cl">'+a.map(t=>'<div class="ci">'+t+'</div>').join('')+'</div>';
-const P={
- hook:K('','Sering kejadian')+'<div class="chat"><div class="bu">Bikinin pitch deck buat aplikasi kami, yang keren ya.</div><div class="ba">Siap! Aplikasi kalian sudah dipakai 5.000 warga di 12 desa dan menghemat anggaran desa hingga Rp2 miliar per tahun…</div></div>'+
-  '<div class="b">Yang tidak diketahui AI, <em>dikarang.</em> Juri akan bertanya: datanya dari mana?</div>',
- ov:K('','Peta sesi')+H('Dari solusi jadi sampai showcase, <em>empat pemberhentian.</em>'),
- show:K('','Aturan showcase')+H('Sepuluh menit, <em>lima slide.</em>')+
-  '<div class="stt"><div><b>5<small> menit</small></b><span>pitch dan demo</span></div><div><b>5<small> menit</small></b><span>tanya jawab juri</span></div><div><b>5<small> slide</small></b><span>maksimal, plus ringkasan singkat</span></div></div>'+
-  R([['Alur','masalah & pengguna → solusi → demo solusi'],['Demo','working demo, mock-up, atau output AI dengan workflow-nya']]),
- k1:K('Kategori 1','Solusi Paling Relevan untuk Desa')+H('Benar dibutuhkan, <em>realistis dipakai.</em>')+
-  R([['35%','Pemahaman dan konfirmasi masalah'],['30%','Kesesuaian solusi dengan kebutuhan'],['20%','Kondisi nyata: perangkat, koneksi, keterampilan, bahasa'],['15%','Kelayakan uji coba pertama']],'w')+SRC('Kriteria penjurian resmi · Opening, Day 1'),
- k2:K('Kategori 2','Pemanfaatan AI Paling Tepat Guna')+H('AI membantu, <em>dan bisa dibuktikan.</em>')+
-  R([['30%','Ketepatan peran AI'],['30%','Bukti penggunaan AI'],['25%','Pengecekan kualitas dan perbaikan'],['15%','Kejelasan dan keterulangan']],'w')+SRC('Kriteria penjurian resmi · Opening, Day 1'),
- jujur:K('','Aturan main')+H('Diuji atau simulasi, <em>sebut terus terang.</em>')+
-  R([['Sudah diuji','tunjukkan, dan sebut diuji dengan siapa'],['Simulasi','sebut sebagai simulasi atau asumsi'],['Deploy','tidak wajib; jangan klaim siap di-deploy']])+
-  CK('Ingat','Konsep saja tidak cukup. Harus ada yang bisa didemokan.'),
- s1:K('01','Pahami · mode Plan')+H('Biar AI membaca <em>apa yang benar-benar ada.</em>')+
-  R([['Baca','kode, README, catatan, screenshot'],['Pisahkan','yang sudah diuji, yang masih simulasi'],['Jangan','file .env dan API key']])+
-  EX('Solusinya bukan kode?','Kumpulkan screenshot, contoh output, dan prompt ke satu folder. Buka OpenCode di folder itu.')+
-  CK('Tips','<code>Tab</code> untuk pindah mode Plan dan Build'),
- p1:PB(0,'Pahami solusi saya','mode Plan · hanya membaca'),
- s2:K('02','Narasi')+H('Fitur milik kalian. <em>Manfaat milik warga.</em>')+
-  FM([['Daftar warga yang bisa dicari','Sekdes tahu siapa yang belum dapat bantuan'],['Status bantuan per warga','Bantuan tidak dobel, tidak terlewat'],['Ekspor ke Excel','Rekap bulanan tanpa ketik ulang']])+
-  SRC('Contoh dari Sesi 2 Day 1: aplikasi data warga')+
-  CK('Lalu tanya','realistis di desa? perangkat, koneksi, keterampilan, bahasa'),
- p2:PB(1,'Susun narasi dan isi slide','mode Build · tulis ke pitch/narasi.md'),
- s3:K('03','Deck · mode Build')+H('Lima slide, <em>kalian yang pilih isinya.</em>')+
-  R([['Satu file','pitch/deck.html, buka di browser, tanpa install'],['Screenshot','yang asli, bukan mockup karangan AI'],['Naskah','terpisah, di pitch/naskah.md']])+
-  CK('Syarat','struktur bebas, asal kedua kategori penilaian terjawab'),
- p3:PB(2,'Buat deck HTML','mode Build · tulis ke pitch/deck.html'),
- bukti:K('','Bukti AI · Kategori 2')+H('Tunjukkan prompt, output, <em>dan saat AI salah.</em>')+
-  R([['Prompt','yang kalian pakai saat Build Day'],['Output','contoh hasil AI, apa adanya'],['Perbaikan','yang kalian cek, temukan salah, lalu perbaiki']])+
-  EX('Sumber bukti','Riwayat sesi OpenCode dari Build Day. Screenshot percakapan yang penting.')+
-  CK('Awas','pastikan tidak ada API key di screenshot'),
- s4:K('04','Latihan · juri versi AI')+H('Biar AI bertanya duluan, <em>sebelum juri.</em>')+
-  R([['Nilai','pitch kalian, per kriteria resmi'],['Tanya','10 pertanyaan sulit, jawab dengan jujur'],['Naskah','5 menit, dibagi untuk 2 pembicara']])+
-  CK('Lalu','latihan bersuara, pakai timer'),
- p4:PB(3,'Jadi pitch coach saya','mode Build · tulis ke pitch/latihan-juri.md'),
- cad:K('','Kalau kredit habis')+H('Satu cadangan saja: <em>Gemini.</em>')+
-  R([['Upload','README, catatan, screenshot. Tanpa API key.'],['Pakai','Prompt 1, 2, dan 4. Ganti “folder ini” dengan “file yang saya lampirkan”.'],['Lewati','Prompt 3. Salin isi slide ke tool presentasi biasa.']])+
-  CK('Hemat kredit','jalankan keempat prompt dalam satu sesi OpenCode')+SRC('gemini.google.com · gratis, login dengan akun Google'),
- cek:K('','Sebelum naik panggung')+H('Cek sekali lagi, <em>baru tampil.</em>')+
-  CL(['Deck maksimal 5 slide, ringkasan singkat siap','Pitch dan demo pas 5 menit','Masalah dikonfirmasi, bukan ditebak','Ada bukti AI: prompt, output, perbaikan','Yang diuji dan yang simulasi disebut jelas','Semua klaim sesuai kenyataan','Tidak ada API key di deck, screenshot, atau repo publik','Data pribadi hanya data contoh atau yang dianonimkan','Kedua pembicara tahu bagiannya','Backup demo: screenshot, PDF, atau rekaman']),
- close:K('','Bawa pulang')+H('AI itu co-pilot kalian, <em>bukan juru bicara kalian.</em>')+
-  '<div class="b">Juri menilai karya kalian, bukan kemampuan AI membuat presentasi yang cantik.</div>',
-};
-// ---------- beats ----------
-const ALL=null;
-const PZ={l:'left:110px;top:150px;width:780px',rw:'left:1040px;top:150px;width:780px',b:'left:110px;top:780px;width:1300px',pl:'left:90px;top:100px;width:1180px'};
-const OV=[1380,600,.66,960],SHW=[2265,560,1.05,1450];
-const R1=['start','t1','s1','zp'],R2=R1.concat(['t2','s2','zb']),R3=R2.concat(['t3','s3']),R4=R3.concat(['t4','s4']);
-const JZ=['zj','end','t5'];
-const B=[
- {nm:'Judul',ch:0,v:OV,on:ALL,hero:1},
- {nm:'Sering kejadian',ch:0,v:[370,560,1.3,520],on:['start'],p:'hook',pz:'rw'},
- {nm:'Peta sesi',ch:1,v:OV,on:ALL,p:'ov',pz:'b'},
- {nm:'Format',ch:2,v:SHW,on:JZ,p:'show',pz:'l'},
- {nm:'Kategori 1',ch:2,v:SHW,on:JZ,p:'k1',pz:'l'},
- {nm:'Kategori 2',ch:2,v:SHW,on:JZ,p:'k2',pz:'l'},
- {nm:'Diuji atau simulasi',ch:2,v:SHW,on:JZ,p:'jujur',pz:'l'},
- {nm:'Pahami',ch:3,v:[700,560,1.2,1380],on:R1,cur:'s1',p:'s1',pz:'l'},
- {nm:'Prompt 1',ch:3,v:[700,560,1,1620],on:R1,cur:'s1',p:'p1',pz:'pl'},
- {nm:'Narasi',ch:4,v:[1060,560,1.2,1380],on:R2,cur:'s2',p:'s2',pz:'l'},
- {nm:'Prompt 2',ch:4,v:[1060,560,1,1620],on:R2,cur:'s2',p:'p2',pz:'pl'},
- {nm:'Deck',ch:5,v:[1420,560,1.2,1380],on:R3,cur:'s3',p:'s3',pz:'l'},
- {nm:'Prompt 3',ch:5,v:[1420,560,1,1620],on:R3,cur:'s3',p:'p3',pz:'pl'},
- {nm:'Bukti AI',ch:6,v:[895,700,.75,1340],on:['start','bukti','bukti2','s3','t1','t2','t3','zb'],cur:'s3',p:'bukti',pz:'l'},
- {nm:'Latihan',ch:7,v:[1780,560,1.2,1380],on:R4,cur:'s4',p:'s4',pz:'l'},
- {nm:'Prompt 4',ch:7,v:[1780,560,1,1620],on:R4,cur:'s4',p:'p4',pz:'pl'},
- {nm:'Kredit habis',ch:8,v:[1240,420,.8,1340],on:['cad','cad2','s1','s2','s3','s4','t2','t3','t4'],p:'cad',pz:'l'},
- {nm:'Checklist',ch:9,v:SHW,on:JZ,p:'cek',pz:'l'},
- {nm:'Bawa pulang',ch:10,v:OV,on:ALL,p:'close',pz:'b'},
+const rows=a=>'<div class="rows">'+a.map(([b,s])=>'<div class="row"><b>'+b+'</b><span>'+s+'</span></div>').join('')+'</div>';
+const ARW='<svg width="44" height="24" viewBox="0 0 44 24" fill="none" stroke="#4A6CE0" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h38M30 3l10 9-10 9"/></svg>';
+const rubric=(a)=>{const C=[['#4A6CE0','#fff'],['#6F8AE6','#fff'],['#8FA6EE','#112D69'],['#C9D2EC','#112D69']];
+ return '<div class="bar" role="img" aria-label="'+a.map(([w,t])=>w+'% '+t).join(', ')+'">'+a.map(([w],i)=>'<div style="flex:'+w+' 1 0;background:'+C[i][0]+';color:'+C[i][1]+'">'+w+'%</div>').join('')+'</div>'+
+ '<div class="legend" aria-hidden="true">'+a.map(([w,t])=>'<p style="flex:'+w+' 1 0">'+t+'</p>').join('')+'</div>'};
+const prompt=(i,t,lead)=>({sec:STN[i],k:'pr',st:i,h:
+ '<div><p class="kick">Prompt '+(i+1)+' dari 4</p><h2 class="h1" style="margin-top:20px">'+t+'</h2><p class="lead">'+lead+'</p></div>'+
+ '<div class="card"><div class="top"><span>Tempel di OpenCode</span><button class="cp" data-i="'+i+'">Salin prompt</button></div><pre tabindex="0">'+esc(PR[i])+'</pre></div>'});
+const divider=(i,line)=>({sec:STN[i],k:'div',st:i,cur:1,h:
+ '<p class="step">Langkah '+(i+1)+' dari 4</p><h2 class="big">'+STN[i]+'</h2><p class="lead">'+line+'</p>'+kawung(760,upto(i,1),0,0)});
+
+const S=[
+ {sec:'Pembuka',k:'cover',st:-1,h:
+  '<div class="pill"><img src="assets/df-logo.png" alt="DF Labs"><span>Workshop &amp; Mini Hackathon<br>Gotong Royong Desa Berdaya</span></div>'+
+  '<h1 class="h0">Pitch<span>your MVP</span></h1><p class="lead">Cara pakai AI buat nyiapin pitch Demo Day.</p>'+
+  '<p class="meta"><b>Demo Day</b>, Sabtu 12 Desember 2026<br>Garuda Spark Innovation Hub, Yogyakarta</p>'+kawung(980,['','','',''],0,0)},
+ {sec:'Pembuka',st:-1,h:
+  '<p class="kick">Pernah kayak gini?</p>'+
+  '<div class="chat"><div class="bu">Bikinin pitch deck buat aplikasi kami, yang keren ya.</div>'+
+  '<div class="ba">Siap! Aplikasi kalian sudah dipakai <u>5.000 warga</u> di <u>12 desa</u> dan menghemat anggaran desa hingga <u>Rp2 miliar per tahun</u>…</div></div>'+
+  '<h2 class="h1" style="margin-top:60px">Angkanya dari mana?</h2>'+
+  '<p class="note">AI nggak tahu data kalian, jadi dia isi sendiri. Juri pasti nanya ini.</p>'},
+ {sec:'Peta sesi',k:'map',st:-1,h:
+  '<p class="kick">Hari ini</p><h2 class="h1" style="margin-top:20px;max-width:820px">Empat langkah sebelum tampil.</h2>'+
+  '<p class="lead">Pahami, narasi, deck, latihan. Semuanya di OpenCode, langsung di folder project kalian.</p>'+kawung(880,['','','',''],1,1)},
+ {sec:'Aturan showcase',st:-1,h:
+  '<p class="kick">Aturan showcase</p><h2 class="h1" style="margin-top:20px">Tiap tim dapat 10 menit.</h2>'+
+  '<div class="nums"><div><b>5<small>menit</small></b><span>pitch dan demo</span></div><div><b>5<small>menit</small></b><span>tanya jawab juri</span></div><div><b>5<small>slide</small></b><span>maksimal, plus ringkasan singkat</span></div></div>'+
+  '<p class="note" style="margin-top:56px">Urutannya masalah dan pengguna, solusi, baru demo. Demo boleh working demo, mock-up, atau output AI plus workflow-nya.</p>'},
+ {sec:'Penilaian',st:-1,h:
+  '<p class="kick">Kategori 1: Solusi Paling Relevan untuk Desa</p><h2 class="h1" style="margin-top:20px">Masalahnya beneran ada?</h2>'+
+  rubric([[35,'Pemahaman dan konfirmasi masalah'],[30,'Kesesuaian solusi dengan kebutuhan'],[20,'Kondisi nyata: perangkat, koneksi, keterampilan, bahasa'],[15,'Kelayakan uji coba pertama']])+
+  '<p class="src">Kriteria resmi dari presentasi pembukaan, Day 1</p>'},
+ {sec:'Penilaian',st:-1,h:
+  '<p class="kick">Kategori 2: Pemanfaatan AI Paling Tepat Guna</p><h2 class="h1" style="margin-top:20px">AI-nya kepakai buat apa?</h2>'+
+  rubric([[30,'Ketepatan peran AI'],[30,'Bukti penggunaan AI'],[25,'Pengecekan kualitas dan perbaikan'],[15,'Kejelasan dan keterulangan']])+
+  '<p class="src">Kriteria resmi dari presentasi pembukaan, Day 1</p>'},
+ {sec:'Penilaian',st:-1,h:
+  '<p class="kick">Aturan main</p><h2 class="h1" style="margin-top:20px">Masih simulasi? Bilang aja.</h2>'+
+  '<div class="duo"><div class="solid"><b>Sudah dites</b><span>Tunjukkan. Sebut juga dites ke siapa.</span></div><div class="dash"><b>Masih simulasi</b><span>Nggak masalah, asal disebut.</span></div></div>'+
+  '<p class="note" style="margin-top:50px">Deploy nggak wajib. Tapi harus ada yang bisa didemoin, konsep doang nggak cukup.</p>'},
+
+ divider(0,'Suruh AI baca project kalian dulu.'),
+ {sec:'Pahami',st:0,h:
+  '<p class="kick">Mode Plan, AI cuma baca</p><h2 class="h1 m" style="margin-top:20px">Buka OpenCode di folder project.</h2>'+
+  rows([['Baca','kode, README, catatan, screenshot'],['Pisahin','mana yang udah dites, mana yang masih simulasi'],['Jangan','file .env atau apa pun yang ada API key-nya'],['Bukan kode?','kumpulin screenshot, contoh output, dan prompt ke satu folder']])+
+  '<p class="note">Pindah mode Plan dan Build pakai <code class="i">Tab</code>.</p>'},
+ prompt(0,'Pahami solusi saya','Pakai mode Plan. Isi yang di dalam kurung siku dulu.'),
+
+ divider(1,'Ubah fitur jadi cerita buat warga.'),
+ {sec:'Narasi',st:1,h:
+  '<p class="kick">Contoh: aplikasi data warga dari Sesi 2</p><h2 class="h1 m" style="margin-top:20px">Warganya dapat apa?</h2>'+
+  '<div class="fb"><div class="hd"><span>Fitur</span><span></span><span>Buat warga</span></div>'+
+  [['Daftar warga yang bisa dicari','Sekdes tahu siapa yang belum dapat bantuan'],['Status bantuan per warga','Bantuan nggak dobel, nggak ada yang kelewat'],['Ekspor ke Excel','Rekap bulanan nggak perlu ketik ulang']]
+   .map(([f,m])=>'<div class="r"><span class="f">'+f+'</span>'+ARW+'<span class="m">'+m+'</span></div>').join('')+'</div>'+
+  '<p class="note">Terus cek: HP warganya kuat? Sinyalnya ada? Bisa dipakai orang yang jarang pegang aplikasi?</p>'},
+ prompt(1,'Susun narasi dan isi slide','Ganti ke mode Build. Hasilnya masuk ke pitch/narasi.md.'),
+
+ divider(2,'Maksimal lima slide. Isinya terserah kalian.'),
+ {sec:'Deck',st:2,h:
+  '<p class="kick">Mode Build, AI cuma nulis ke folder pitch/</p><h2 class="h1 m" style="margin-top:20px">Strukturnya bebas.</h2>'+
+  '<p class="lead" style="margin-top:20px">Yang penting dua kategori penilaian kejawab.</p>'+
+  '<div class="five" aria-label="Maksimal lima slide"><i></i><i></i><i></i><i></i><i></i><i class="x"></i><em>maks. 5</em></div>'+
+  rows([['Satu file','pitch/deck.html, buka langsung di browser'],['Screenshot','pakai yang asli dari aplikasi kalian'],['Naskah','dipisah di pitch/naskah.md']])},
+ prompt(2,'Buat deck HTML','Hasilnya pitch/deck.html. Buka di browser, tekan F11.'),
+ {sec:'Deck',st:2,h:
+  '<p class="kick">Buat Kategori 2</p><h2 class="h1 m" style="margin-top:20px">Siapin bukti pakai AI.</h2>'+
+  '<div class="ev"><div><b>Prompt</b><span>yang kalian pakai pas Build Day</span></div><div><b>Output</b><span>hasil AI-nya, apa adanya</span></div><div><b>Perbaikan</b><span>waktu AI salah, terus kalian benerin</span></div></div>'+
+  '<p class="note" style="margin-top:110px">Ambil dari riwayat OpenCode waktu Build Day. Cek dulu, jangan sampai ada API key yang kelihatan.</p>'},
+
+ divider(3,'Latihan ditanya-tanya sama AI.'),
+ {sec:'Latihan',st:3,h:
+  '<p class="kick">Juri versi AI</p><h2 class="h1 m" style="margin-top:20px">Siapin 5 menit tanya jawab.</h2>'+
+  rows([['Nilai','pitch kalian, pakai kriteria resmi'],['Tanya','10 pertanyaan susah plus cara jawabnya'],['Naskah','5 menit, dibagi buat 2 orang']])+
+  '<p class="note">Habis itu latihan ngomong beneran pakai timer.</p>'},
+ prompt(3,'Jadi pitch coach saya','Lanjut di sesi yang sama, biar AI masih ingat kriterianya.'),
+
+ {sec:'Cadangan',st:4,h:
+  '<p class="kick">Kredit OpenRouter habis?</p><h2 class="h1" style="margin-top:20px">Pakai Gemini.</h2>'+
+  rows([['Upload','README, catatan, screenshot ke gemini.google.com. Jangan ada API key.'],['Pakai','Prompt 1, 2, 4. Ganti “folder ini” jadi “file yang saya lampirkan”.'],['Skip','Prompt 3. Isi slide-nya salin ke tool presentasi biasa.']])+
+  '<p class="note">Biar hemat: jalanin semua prompt di satu sesi OpenCode.</p>'},
+ {sec:'Sebelum tampil',st:4,cl:1,h:
+  '<p class="kick">Sebelum tampil</p><h2 class="h1 m" style="margin-top:20px">Cek dulu. <span id="cnt">0/10</span></h2>'+
+  '<div class="cl">'+['Deck maks. 5 slide, ringkasan udah ada','Pitch plus demo pas 5 menit','Masalahnya udah dicek ke orangnya','Ada bukti AI: prompt, output, perbaikan','Yang dites dan yang simulasi udah disebut','Nggak ada klaim yang dilebih-lebihkan','Nggak ada API key di deck, screenshot, repo','Data pribadi cuma data contoh','Dua-duanya tahu bagian ngomongnya','Ada backup demo: screenshot, PDF, atau video']
+   .map(t=>'<button aria-pressed="false">'+t+'</button>').join('')+'</div>'},
+ {sec:'Penutup',k:'close',st:5,h:
+  kawung(420,['on','on','on','on'],1,0)+'<h2 class="h1">Sampai ketemu di panggung.</h2>'+
+  '<p class="lead">Semua prompt ada di link ini. Buka lagi kapan aja.</p>'},
 ];
-const CHT=['Buka','Peta','Showcase','Pahami','Narasi','Deck','Bukti','Latihan','Cadangan','Cek','Tutup'];
-const st=$('st'),still=location.search.includes('still');if(still)st.classList.add('still');
-function setBeat(i){const k=B[i];const cam=$('cam');
- cam.style.transform=camT(k.v);cam.className=k.on?'fx':'';cam.style.opacity=k.hero?.35:1;
- document.querySelectorAll('#cam [data-id]').forEach(e=>{e.classList.toggle('lit',!!k.on&&k.on.includes(e.dataset.id));e.classList.toggle('cur',e.dataset.id==k.cur)});
- $('hero').classList.toggle('on',!!k.hero);$('hd').style.opacity=k.hero?0:1;$('hr').textContent=CHT[k.ch];
- const pn=$('pn');if(k.p){pn.innerHTML=P[k.p];pn.style.cssText=PZ[k.pz];pn.classList.remove('on');void pn.offsetWidth;pn.classList.add('on')}else pn.classList.remove('on');
- $('pg').style.width=(i/(B.length-1)*100)+'%'}
-function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);st.style.transform='translate('+(innerWidth-1920*s)/2+'px,'+(innerHeight-1080*s)/2+'px) scale('+s+')'}
-addEventListener('resize',fit);fit();
-// ---------- copy ----------
-function copy(t){if(navigator.clipboard&&isSecureContext)return navigator.clipboard.writeText(t);
- return new Promise((ok,no)=>{const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();
-  try{document.execCommand('copy')?ok():no()}catch(e){no(e)}a.remove()})}
-$('pn').addEventListener('click',e=>{const box=e.target.closest('.pbx');if(!box)return;e.stopPropagation();
- const b=e.target.closest('.cp');if(!b)return;
- copy(PR[+b.dataset.i]).then(()=>{b.textContent='Tersalin ✓';b.classList.add('ok')},()=>{b.textContent='Pilih teks lalu salin'})
-  .finally(()=>setTimeout(()=>{b.textContent='Salin';b.classList.remove('ok')},2200))});
-// ---------- nav ----------
-const dots=$('dots'),tip=$('tip');
-B.forEach((k,i)=>{const d=document.createElement('i');const first=i==0||k.ch!=B[i-1].ch;d.dataset.c=(first?'c':'')+(first&&i?' gap':'');
- d.addEventListener('click',e=>{e.stopPropagation();go(i)});
- d.addEventListener('mouseenter',()=>{tip.innerHTML='<b>'+CHT[k.ch]+'</b>'+k.nm;tip.style.opacity=1});
- d.addEventListener('mouseleave',()=>tip.style.opacity=0);dots.appendChild(d)});
-dots.addEventListener('click',e=>e.stopPropagation());
+
+const box=$('slides');
+box.innerHTML=S.map((s,i)=>'<section class="s '+(s.k||'')+'" aria-roledescription="slide" aria-label="'+(i+1)+' dari '+S.length+'">'+s.h+'</section>').join('');
+const els=[...box.children];
+/* corner progress kawung */
+function mini(st){const n=st<0?0:Math.min(st,4);return kawung(46,upto(n,st>=0&&st<4),st>=5,0)}
 let ci=0;
-function go(i){i=Math.max(0,Math.min(B.length-1,i));ci=i;setBeat(i);[...dots.children].forEach((d,k)=>d.className=d.dataset.c+(k==i?' a':k<i?' dn':''));
- history.replaceState(null,'',i?'?step='+i:location.pathname)}
-const inPre=e=>{const p=e.target.closest&&e.target.closest('.pbx pre');return p&&p.scrollHeight>p.clientHeight};
-let lock=0;
-addEventListener('wheel',e=>{if(inPre(e))return;const n=performance.now();if(n<lock)return;lock=n+900;go(ci+(e.deltaY>0?1:-1))},{passive:true});
-addEventListener('keydown',e=>{if(['ArrowRight','ArrowDown',' ','PageDown'].includes(e.key)){e.preventDefault();go(ci+1)}if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();go(ci-1)}if(e.key=='0'||e.key=='Escape')go(0)});
-addEventListener('click',e=>{if(getSelection().toString())return;go(ci+(e.clientX<innerWidth/4?-1:1))});
-let tx0=null;addEventListener('touchstart',e=>tx0=e.target.closest('.pbx')?null:e.touches[0].clientX,{passive:true});
-addEventListener('touchend',e=>{if(tx0==null)return;const dx=e.changedTouches[0].clientX-tx0;if(Math.abs(dx)>40)go(ci+(dx<0?1:-1));tx0=null});
-go(+(location.search.match(/step=(\d+)/)||[])[1]||0);
+function go(i){i=Math.max(0,Math.min(S.length-1,i));els[ci].classList.remove('on');ci=i;els[i].classList.add('on');
+ const s=S[i];$('sec').textContent=s.sec;$('num').textContent=(i+1)+' / '+S.length;$('mk').innerHTML=mini(s.st);
+ $('pv').disabled=i==0;$('nx').disabled=i==S.length-1;$('pg').style.width=((i+1)/S.length*100)+'%';
+ $('ui').style.opacity=s.k=='cover'?0:1;history.replaceState(null,'','#'+(i+1))}
+function fit(){const st=$('stage'),k=Math.min(innerWidth/1920,innerHeight/1080);st.style.transform='translate('+(innerWidth-1920*k)/2+'px,'+(innerHeight-1080*k)/2+'px) scale('+k+')'}
+addEventListener('resize',fit);fit();
+$('pv').onclick=()=>go(ci-1);$('nx').onclick=()=>go(ci+1);
+addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('pre'))if(['ArrowUp','ArrowDown',' '].includes(e.key))return;
+ if(['ArrowRight','PageDown',' '].includes(e.key)||(e.key=='ArrowDown')){e.preventDefault();go(ci+1)}
+ else if(['ArrowLeft','PageUp','ArrowUp'].includes(e.key)){e.preventDefault();go(ci-1)}
+ else if(e.key=='Home')go(0);else if(e.key=='End')go(S.length-1)});
+let lock=0;addEventListener('wheel',e=>{const p=e.target.closest&&e.target.closest('pre');if(p&&p.scrollHeight>p.clientHeight)return;
+ const n=performance.now();if(n<lock||Math.abs(e.deltaY)<20)return;lock=n+800;go(ci+(e.deltaY>0?1:-1))},{passive:true});
+let tx=null;addEventListener('touchstart',e=>{tx=e.target.closest('pre,.cl')?null:e.touches[0].clientX},{passive:true});
+addEventListener('touchend',e=>{if(tx==null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)go(ci+(d<0?1:-1));tx=null});
+/* copy */
+function copy(t){if(navigator.clipboard&&isSecureContext)return navigator.clipboard.writeText(t);
+ return new Promise((ok,no)=>{const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy')?ok():no()}catch(x){no(x)}a.remove()})}
+box.addEventListener('click',e=>{const b=e.target.closest('.cp');if(b){copy(PR[+b.dataset.i]).then(()=>{b.textContent='Tersalin';b.classList.add('ok')},()=>{b.textContent='Pilih teks, lalu salin manual'}).finally(()=>setTimeout(()=>{b.textContent='Salin prompt';b.classList.remove('ok')},2400));return}
+ const c=e.target.closest('.cl button');if(c){c.setAttribute('aria-pressed',c.getAttribute('aria-pressed')!='true');
+  const n=box.querySelectorAll('.cl button[aria-pressed=true]').length;$('cnt').textContent=n==10?'Siap!':n+'/10'}});
+const h=+(location.hash.slice(1))||+((location.search.match(/step=(\d+)/)||[])[1])+1||1;go(h-1);
 })();
 </script></body></html>

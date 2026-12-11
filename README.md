@@ -6,9 +6,9 @@ Cara memakai AI (OpenCode + OpenRouter) untuk mengubah solusi yang sudah jadi me
 
 ## Navigasi
 
-- `→` / `←`, scroll, klik, atau geser untuk berpindah langkah
-- Klik titik di kanan bawah untuk lompat ke bagian tertentu
-- `?step=N` di URL untuk membuka langkah tertentu
+- `→` / `←`, scroll, tombol panah di kanan bawah, atau geser di HP
+- Kawung kecil di kiri bawah menunjukkan sudah sampai langkah mana
+- Tambah `#N` di URL untuk langsung ke slide N (misal `#10` untuk Prompt 1)
 - Tombol **Salin** di setiap langkah prompt
 
 ## Isi
