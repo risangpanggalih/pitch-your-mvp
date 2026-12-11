@@ -2,13 +2,13 @@
 
 Materi sesi pitch untuk **Free Workshop & Mini Hackathon Gotong Royong Desa Berdaya** (DF Labs × GSDI × Garuda Spark Innovation Hub by Komdigi), Demo Day, 12 Desember 2026.
 
-Cara pakai AI (OpenCode + OpenRouter) buat nyiapin pitch Demo Day, lengkap dengan empat prompt yang tinggal disalin.
+Cara bikin deck pitch Demo Day pakai AI (OpenCode + OpenRouter): satu prompt utama, enam prompt pendek buat ngerapiin, dan cara nyiapin cadangan.
 
 ## Navigasi
 
 - `→` / `←`, scroll, tombol panah di kanan bawah, atau geser di HP
-- Tambah `#N` di URL untuk langsung ke slide N (misal `#10` untuk Prompt 1)
-- Tombol **Salin prompt** di tiap slide prompt
+- Tambah `#N` di URL untuk langsung ke slide N (misal `#12` untuk prompt utama)
+- Tombol **Salin** di slide prompt utama dan prompt pendek
 
 ## Isi
 

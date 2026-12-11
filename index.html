@@ -1,12 +1,12 @@
 <!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Pitch Your MVP · DF Labs</title>
-<meta name="description" content="Sesi pitch Demo Day, Free Workshop & Mini Hackathon Gotong Royong Desa Berdaya. 12 Desember 2026.">
+<meta name="description" content="Bikin deck pitch Demo Day pakai AI. Free Workshop & Mini Hackathon Gotong Royong Desa Berdaya, 12 Desember 2026.">
 <style>
 @font-face{font-family:Sch;src:url(fonts/Schibsted.ttf);font-weight:400 900}
 @font-face{font-family:News;src:url(fonts/Newsreader-Italic.ttf);font-style:italic}
 @font-face{font-family:Plex;src:url(fonts/PlexMono.ttf);font-weight:400}
 @font-face{font-family:Plex;src:url(fonts/PlexMono-Medium.ttf);font-weight:500 600}
-:root{--navy:#112D69;--blue:#4A6CE0;--sky:#8FA6EE;--mist:#C9D2EC;--grid:#EEF1F7;--muted:#556892;--line:#D5DAE5;--ink2:#2C4592}
+:root{--navy:#112D69;--blue:#4A6CE0;--sky:#8FA6EE;--mist:#C9D2EC;--grid:#EEF1F7;--muted:#556892;--line:#D5DAE5;--ink2:#2C4592;--red:#D0342C}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;background:var(--navy);font-family:Sch,'Helvetica Neue',Arial,sans-serif}
 #stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:#fff}
@@ -16,7 +16,6 @@ p,h1,h2{margin:0}
 .s.lt::before{content:'';position:absolute;inset:0;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:60px 60px;pointer-events:none}
 .s.dk{background:var(--navy);color:#fff}
 .s>*{position:relative}
-.mono{font-family:Plex,monospace;font-weight:500;letter-spacing:.12em;text-transform:uppercase}
 /* top bar, like the opening deck */
 .tb{position:absolute;left:96px;right:96px;top:56px;display:flex;justify-content:space-between;font:600 20px Plex,monospace;letter-spacing:.12em}
 .tb span:last-child{font-weight:500;letter-spacing:.06em;color:var(--muted)}
@@ -26,7 +25,6 @@ p,h1,h2{margin:0}
 .h1{font-weight:800;letter-spacing:-.05em;font-size:84px;line-height:.98;max-width:1500px}
 .it{font-family:News,Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.03em}
 .lead{font:400 34px/1.4 Sch;color:var(--ink2);max-width:1150px;margin-top:26px}
-.rule{border-top:3px solid var(--navy)}
 .note{display:flex;gap:20px;align-items:flex-start;margin-top:40px;padding-top:22px;border-top:3px solid var(--navy)}
 .note p{font-family:News,Georgia,serif;font-style:italic;font-size:36px;line-height:1.25;color:var(--ink2)}
 .note svg{flex:none;margin-top:4px}
@@ -70,21 +68,21 @@ code.i{font:500 .82em Plex,monospace;background:var(--grid);border:1px solid var
 .chat{margin-top:44px;display:flex;flex-direction:column;gap:22px;max-width:1450px}
 .bu{align-self:flex-start;max-width:900px;background:var(--navy);color:#fff;font-size:34px;line-height:1.35;padding:24px 32px}
 .ba{align-self:flex-end;max-width:1050px;background:#fff;border:3px solid var(--navy);font-size:34px;line-height:1.45;padding:24px 32px}
-.ba u{text-decoration:underline wavy #D0342C 3px;text-underline-offset:9px}
+.ba u{text-decoration:underline wavy var(--red) 3px;text-underline-offset:9px}
+.mini u{text-decoration:underline wavy var(--red) 2px;text-underline-offset:4px}
 .who{font:600 16px Plex,monospace;letter-spacing:.12em;color:var(--muted);margin-bottom:8px}
 .bu .who{color:var(--mist)}
-/* map */
-.steps{display:grid;grid-template-columns:repeat(4,1fr) 1.1fr;gap:20px;margin-top:120px}
-.steps>div{min-height:420px}
-.steps>div{border-top:3px solid var(--navy);padding-top:26px}
+/* agenda */
+.steps{display:grid;grid-template-columns:repeat(3,1fr) 1.1fr;gap:24px;margin-top:110px}
+.steps>div{border-top:3px solid var(--navy);padding-top:26px;min-height:430px}
 .steps .sq{width:96px;height:96px;font-size:56px}
-.steps b{display:block;margin-top:28px;font-weight:800;letter-spacing:-.04em;font-size:54px}
-.steps span{display:block;margin-top:10px;font-size:27px;line-height:1.35;color:var(--ink2)}
+.steps b{display:block;margin-top:28px;font-weight:800;letter-spacing:-.04em;font-size:58px}
+.steps span{display:block;margin-top:12px;font-size:29px;line-height:1.35;color:var(--ink2)}
 .steps .goal{background:var(--navy);color:#fff;padding:26px 30px;border:0}
-.steps .goal b{margin-top:0;font-family:News,Georgia,serif;font-style:italic;font-weight:400;font-size:70px;letter-spacing:-.03em}
+.steps .goal b{margin-top:0;font-family:News,Georgia,serif;font-style:italic;font-weight:400;font-size:74px;letter-spacing:-.03em}
 .steps .goal span{color:var(--mist)}
 /* numbers */
-.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:50px;margin-top:60px;max-width:1600px}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:50px;margin-top:60px}
 .nums div{border-top:3px solid var(--navy);padding-top:24px}
 .nums b{display:block;font-weight:900;font-size:200px;line-height:.85;letter-spacing:-.06em}
 .nums b small{font-family:News,Georgia,serif;font-style:italic;font-weight:400;font-size:64px;letter-spacing:-.02em;margin-left:14px;color:var(--blue)}
@@ -102,41 +100,68 @@ code.i{font:500 .82em Plex,monospace;background:var(--grid);border:1px solid var
 .rl span{font-weight:700;letter-spacing:-.02em;font-size:31px;line-height:1.2}
 .rl small{display:block;margin-top:6px;font:500 17px Plex,monospace;letter-spacing:.04em;color:var(--muted)}
 /* honesty */
-.duo{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:56px;max-width:1600px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:56px}
 .duo>div{padding:44px 48px;min-height:280px}
 .duo .a{background:var(--navy);color:#fff}
 .duo .b{background:#fff;border:3px dashed var(--navy)}
 .duo b{display:block;font-weight:800;font-size:60px;letter-spacing:-.04em;line-height:1}
 .duo span{display:block;margin-top:22px;font-size:32px;line-height:1.4}
 .duo .a span{color:var(--mist)}.duo .b span{color:var(--ink2)}
-/* feature → benefit */
-.fb{margin-top:44px;border-top:3px solid var(--navy)}
-.fb .r{display:grid;grid-template-columns:560px 100px 1fr;align-items:center;padding:24px 0;border-bottom:1.5px solid var(--line)}
-.fb .f{font:500 24px/1.35 Plex,monospace;background:var(--grid);border:1.5px solid var(--line);padding:12px 18px;justify-self:start}
-.fb svg{justify-self:center}
-.fb .m{font-weight:700;font-size:38px;line-height:1.2;letter-spacing:-.025em}
-.fb .th{display:grid;grid-template-columns:560px 100px 1fr;margin-bottom:12px;font:600 19px Plex,monospace;letter-spacing:.12em;color:var(--muted)}
-/* five */
-.five{display:flex;gap:22px;margin-top:44px;align-items:center}
-.five i{width:200px;height:113px;display:flex;align-items:flex-end;padding:10px 14px;border:3px solid var(--navy);background:#fff;font:600 18px Plex,monospace;font-style:normal;color:var(--navy)}
-.five i.x{border:3px dashed var(--mist);background:none;position:relative}
-.five i.x::before,.five i.x::after{content:'';position:absolute;left:50%;top:50%;width:150px;height:3px;background:var(--mist);transform:translate(-50%,-50%) rotate(30deg)}
-.five i.x::after{transform:translate(-50%,-50%) rotate(-30deg)}
-.five em{font:500 22px Plex,monospace;font-style:normal;letter-spacing:.1em;color:var(--muted);margin-left:10px}
-/* evidence */
-.ev3{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:56px;max-width:1700px}
-.ev3>div{border-top:3px solid var(--navy);padding-top:26px}
-.ev3 .sq{width:72px;height:72px;font-size:40px}
-.ev3 b{display:block;margin-top:24px;font-weight:800;font-size:58px;letter-spacing:-.04em}
-.ev3 span{display:block;margin-top:12px;font-size:31px;line-height:1.35;color:var(--ink2)}
+/* slide-by-slide guide */
+.guide{margin-top:36px;border-top:3px solid var(--navy)}
+.guide>div{display:grid;grid-template-columns:72px 330px 1fr 300px;gap:32px;align-items:center;padding:18px 0;border-bottom:1.5px solid var(--line)}
+.guide .sq{width:72px;height:72px;font-size:40px}
+.guide b{font-weight:800;letter-spacing:-.03em;font-size:38px}
+.guide span{font-size:29px;line-height:1.35;color:var(--ink2)}
+.guide em{font:500 18px/1.35 Plex,monospace;font-style:normal;letter-spacing:.04em;color:var(--muted);text-align:right}
+/* good vs bad titles */
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:44px}
+.vs>div{border-top:3px solid var(--navy);padding-top:20px}
+.vs .lab{font:600 19px Plex,monospace;letter-spacing:.12em;color:var(--muted);margin-bottom:12px}
+.vs .bad .lab{color:var(--red)}.vs .good .lab{color:var(--blue)}
+.vs p.t{padding:22px 0;border-bottom:1.5px solid var(--line);font-weight:700;font-size:36px;letter-spacing:-.025em;line-height:1.2}
+.vs .bad p.t{color:var(--muted);text-decoration:line-through;text-decoration-color:rgba(208,52,44,.6);text-decoration-thickness:3px}
+/* materials */
+.mat{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:56px}
+.mat>div{border-top:3px solid var(--navy);padding-top:26px}
+.mat .sq{width:72px;height:72px;font-size:40px}
+.mat b{display:block;margin-top:24px;font-weight:800;font-size:52px;letter-spacing:-.04em}
+.mat span{display:block;margin-top:12px;font-size:30px;line-height:1.35;color:var(--ink2)}
+.mat code{display:inline-block;margin-top:16px;font:500 22px Plex,monospace;background:var(--grid);border:1.5px solid var(--line);padding:8px 14px}
+/* before / after */
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:40px}
+.cmp .lab{display:flex;justify-content:space-between;font:600 19px Plex,monospace;letter-spacing:.12em;margin-bottom:14px}
+.cmp .bad .lab{color:var(--red)}.cmp .good .lab{color:var(--blue)}
+.mini{position:relative;aspect-ratio:16/9;border:3px solid var(--navy);background:#fff;padding:34px 38px;overflow:hidden}
+.mini.m1 h3{margin:0;font-weight:700;font-size:30px;letter-spacing:-.02em}
+.mini.m1 ul{margin:14px 0 0;padding-left:22px;font-size:17px;line-height:1.5;color:var(--ink2)}
+.mini.m2{background:var(--navy);color:#fff;display:grid;grid-template-columns:1fr 300px;gap:26px;align-items:center}
+.mini.m2 h3{margin:0;font-weight:800;font-size:46px;line-height:1;letter-spacing:-.045em}
+.mini.m2 p{margin-top:18px;font-size:22px;line-height:1.35;color:var(--mist)}
+.mini.m2 .shot{height:250px;border:2px dashed var(--sky);display:flex;align-items:center;justify-content:center;text-align:center;font:500 15px Plex,monospace;letter-spacing:.06em;color:var(--sky);padding:12px}
+.mini.m2 .tag{display:inline-block;margin-top:18px;padding:6px 12px;border:2px solid var(--blue);font:500 14px Plex,monospace;letter-spacing:.06em;color:#fff}
+.why{margin-top:18px;display:flex;flex-direction:column;gap:10px}
+.why p{display:flex;gap:14px;align-items:baseline;font-size:26px;line-height:1.3;color:var(--ink2)}
+.why p::before{content:'';flex:none;width:14px;height:14px;transform:translateY(-2px)}
+.bad .why p::before{background:var(--red)}.good .why p::before{background:var(--blue)}
+/* fix-up prompts */
+.fx{margin-top:28px;border-top:3px solid var(--navy)}
+.fx>div{display:grid;grid-template-columns:1fr auto;gap:30px;align-items:center;padding:12px 0;border-bottom:1.5px solid var(--line)}
+.fx p{max-width:1480px;font:400 20px/1.4 Plex,monospace;color:var(--navy)}
+.fx b{display:block;font:800 26px Sch;letter-spacing:-.02em;margin-bottom:4px}
+.cp2{font:700 19px Sch;color:var(--navy);background:#fff;border:2px solid var(--navy);padding:11px 20px;cursor:pointer;white-space:nowrap}
+.cp2:hover{background:var(--navy);color:#fff}.cp2.ok{background:var(--blue);border-color:var(--blue);color:#fff}
 /* prompt */
 .pr .body{display:grid;grid-template-columns:500px 1fr;gap:70px;top:130px}
 .pr .h1{font-size:76px}
 .pr .lead{font-size:30px}
+.steps3{margin-top:34px;border-top:3px solid var(--navy)}
+.steps3 p{display:flex;gap:16px;align-items:baseline;padding:14px 0;border-bottom:1.5px solid var(--line);font-size:26px;line-height:1.3;color:var(--ink2)}
+.steps3 p b{font:600 18px Plex,monospace;letter-spacing:.08em;color:var(--blue);flex:none;width:28px}
 .card{background:#fff;border:3px solid var(--navy);display:flex;flex-direction:column;max-height:820px}
 .card .top{display:flex;justify-content:space-between;align-items:center;padding:14px 16px 14px 28px;background:var(--navy);color:#fff}
 .card .top span{font:600 18px Plex,monospace;letter-spacing:.12em}
-.cp{font:700 22px Sch;color:#fff;background:var(--blue);border:0;padding:14px 26px;cursor:pointer;display:flex;gap:10px;align-items:center}
+.cp{font:700 22px Sch;color:#fff;background:var(--blue);border:0;padding:14px 26px;cursor:pointer}
 .cp:hover{background:#3A5BD0}.cp.ok{background:#fff;color:var(--navy)}
 .card pre{margin:0;padding:24px 30px 28px;overflow:auto;white-space:pre-wrap;font:400 17.5px/1.5 Plex,monospace;color:var(--navy)}
 /* checklist */
@@ -172,40 +197,31 @@ button:focus-visible,pre:focus-visible{outline:4px solid var(--blue);outline-off
 (()=>{
 const $=id=>document.getElementById(id);
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-const STN=['Pahami','Narasi','Deck','Latihan'];
 const HELP='<svg aria-hidden="true" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#4A6CE0" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.6 2.6 0 0 1 5 .9c0 1.7-2.5 2.3-2.5 3.9M12 17h.01"/></svg>';
 const INFO='<svg aria-hidden="true" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#4A6CE0" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></svg>';
-const ARW='<svg width="48" height="24" viewBox="0 0 48 24" fill="none" stroke="#4A6CE0" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M2 12h42M34 3l9 9-9 9"/></svg>';
 
-const PR=[
-`Kamu adalah ahli strategi produk untuk solusi digital di desa.
+/* the one main prompt: read the project, write the story, build the deck */
+const MAIN=`Kamu adalah konsultan pitch hackathon yang berpengalaman.
 
 Folder ini berisi solusi yang kami bangun untuk Mini Hackathon
-Gotong Royong Desa Berdaya. Baca kode, README, catatan, dan file lain
+Gotong Royong Desa Berdaya. Baca kode, README, catatan, dan screenshot
 di folder ini. JANGAN membaca file .env atau file apa pun yang berisi
 API key, password, atau data pribadi.
 
-Tugasmu adalah memahami solusi ini apa adanya. Jelaskan:
-1. Masalah apa yang diselesaikan, dialami oleh siapa di desa,
-   dan bukti apa yang menunjukkan masalah itu nyata.
-2. Apa yang dilakukan solusi ini dan bagaimana cara kerjanya.
-3. Bagian yang SUDAH DIUJI dan bagian yang MASIH SIMULASI atau rencana.
-4. Apakah solusi ini realistis dipakai di desa: perangkat, koneksi
-   internet, keterampilan pengguna, dan bahasa.
-5. Bagaimana AI dipakai: untuk membangun solusi, untuk menjalankan
-   solusi, atau keduanya. Bukti apa yang ada di folder ini
-   (prompt, contoh output, log)?
-6. Nilai utama solusi yang paling kuat.
+LANGKAH 1. Pahami solusi ini apa adanya:
+- Masalah apa yang diselesaikan, dialami oleh siapa di desa, dan
+  bukti apa yang menunjukkan masalah itu nyata.
+- Bagian yang SUDAH DIUJI dan bagian yang MASIH SIMULASI atau rencana.
+- Apakah realistis dipakai di desa: perangkat, koneksi, keterampilan
+  pengguna, dan bahasa.
+- Bagaimana AI dipakai, dan bukti apa yang ada (prompt, output, log).
+Kalau ada informasi penting yang tidak ada di folder ini, tanyakan
+dulu ke kami sebelum lanjut.
 
-Jangan mengubah file apa pun.
-Jangan mengarang fitur, pengguna, angka, atau pencapaian.
-Kalau ada informasi penting yang tidak ada di folder ini, tanyakan ke kami.
-
-Info tambahan dari tim: [desa atau komunitas sasaran, siapa yang sudah
-diajak bicara atau mencoba solusi ini, dan bukti lain yang tidak ada di folder]`,
-`Kamu adalah konsultan pitch hackathon yang berpengalaman.
-Berdasarkan pemahamanmu tentang solusi ini, buat file pitch/narasi.md
-berisi isi deck MAKSIMAL 5 SLIDE untuk showcase.
+LANGKAH 2. Tulis pitch/narasi.md berisi isi deck MAKSIMAL 5 SLIDE.
+Untuk tiap slide: judul yang langsung menyebut intinya, maksimal
+3 poin singkat, screenshot yang dipakai, dan naskah bicara singkat.
+Di akhir file, tulis ringkasan solusi maksimal 1 paragraf.
 
 Aturan showcase:
 - 5 menit pitch dan demo, lalu 5 menit tanya jawab.
@@ -222,44 +238,32 @@ Kategori 2, Pemanfaatan AI Paling Tepat Guna: ketepatan peran AI (30%),
 bukti penggunaan AI (30%), pengecekan kualitas dan perbaikan (25%),
 kejelasan dan keterulangan (15%).
 
-Usulkan struktur 5 slide yang paling kuat untuk solusi KAMI, dengan
-alasan singkat. Untuk setiap slide, tulis:
-- Judul yang kuat
-- Maksimal 3 poin singkat
-- Saran visual (sebutkan screenshot atau bukti mana yang dipakai)
-- Naskah bicara singkat
-
-Di akhir file, tulis juga ringkasan singkat solusi (maksimal 1 paragraf)
-untuk dikumpulkan.
+LANGKAH 3. Ubah narasi itu jadi satu file pitch/deck.html:
+- Satu slide per layar, pindah slide dengan panah kiri/kanan.
+- Huruf besar, teks sedikit, mudah dibaca dari belakang ruangan.
+- Semua CSS dan JavaScript di dalam file itu, tanpa library dari internet.
+- Pakai screenshot dari folder pitch/. Kalau belum ada, beri kotak
+  penanda bertuliskan "SCREENSHOT: ...".
+- Jangan membuat gambar atau mockup produk palsu.
+- Naskah bicara jangan ditampilkan di slide. Simpan di pitch/naskah.md.
 
 Jangan mengarang statistik, testimoni, jumlah pengguna, atau hasil uji coba.
 Jangan pernah menulis API key atau data pribadi.
-Hanya tulis file di folder pitch/. Jangan ubah file lain.`,
-`Ubah pitch/narasi.md menjadi satu file pitch/deck.html:
-- Maksimal 5 slide, satu slide per layar, pindah slide dengan
-  tombol panah kiri/kanan.
-- Desain bersih dan mudah dibaca dari jauh: huruf besar, teks sedikit.
-- Semua CSS dan JavaScript ditulis di dalam file itu, tanpa library dari internet.
-- Pakai screenshot yang ada di folder pitch/ untuk slide demo dan bukti AI.
-  Kalau screenshot belum ada, beri kotak penanda bertuliskan "SCREENSHOT: ...".
-- Jangan membuat gambar atau mockup produk palsu.
-- Jangan pernah menampilkan API key, meskipun ada di screenshot atau kode.
-- Naskah bicara jangan ditampilkan di slide. Simpan di pitch/naskah.md.
+Hanya tulis file di folder pitch/. Jangan ubah file lain.
 
-Hanya tulis file di folder pitch/. Jangan ubah file lain.`,
-`Sekarang berperanlah sebagai juri showcase yang kritis dan pelatih presentasi.
-Tinjau pitch/narasi.md, pitch/naskah.md, dan solusi di folder ini.
+Info tambahan dari tim: [desa atau komunitas sasaran, siapa yang sudah
+diajak bicara atau mencoba solusi ini, dan bukti lain yang tidak ada di folder]`;
 
-1. Nilai pitch kami dengan dua kategori penjurian di atas, per aspek.
-   Sebutkan 3 kelemahan terbesar beserta perbaikannya.
-2. Buat 10 pertanyaan sulit yang mungkin ditanyakan juri dalam
-   5 menit tanya jawab. Untuk tiap pertanyaan, beri panduan menjawab
-   dengan jujur memakai bukti yang memang ada.
-3. Rapikan pitch/naskah.md supaya pas 5 menit termasuk demo,
-   dibagi untuk 2 pembicara: [NAMA PEMBICARA 1] dan [NAMA PEMBICARA 2].
-
-Jangan mengarang bukti atau pencapaian. Simpan hasil poin 1 dan 2
-di pitch/latihan-juri.md.`];
+/* small follow-ups after the first draft */
+const FX=[
+ ['Teks kebanyakan','Slide [NOMOR] kebanyakan teks. Ringkas jadi maksimal 3 poin, tiap poin maksimal 8 kata. Pindahkan sisanya ke pitch/naskah.md.'],
+ ['Huruf kekecilan','Perbesar semua huruf di pitch/deck.html supaya kebaca dari belakang ruangan. Judul minimal 56px, isi minimal 30px.'],
+ ['Pasang screenshot','Ganti kotak "SCREENSHOT" di slide [NOMOR] dengan gambar pitch/[NAMA-FILE].png. Gambarnya jangan terpotong atau gepeng.'],
+ ['Cek klaim','Cek semua angka dan klaim di deck. Yang tidak ada sumbernya di folder ini, hapus atau tandai [PERLU DICEK].'],
+ ['Tandai simulasi','Tambahkan label kecil "Simulasi" di bagian yang belum dites ke pengguna sebenarnya.'],
+ ['Cek keamanan','Cek pitch/deck.html dan pitch/naskah.md. Kalau ada API key, token, password, atau data pribadi, hapus dan beri tahu kami di mana.'],
+];
+const ALL=[MAIN,...FX.map(f=>f[1])];
 
 const rows=a=>'<div class="rows">'+a.map(([b,s])=>'<div class="row"><b>'+b+'</b><span>'+s+'</span></div>').join('')+'</div>';
 const note=(t,ic)=>'<div class="note">'+(ic||INFO)+'<p>'+t+'</p></div>';
@@ -268,14 +272,9 @@ const rubric=a=>'<div class="bw"><div class="lab"><span>BOBOT PENILAIAN</span><s
  '<div class="bar" role="img" aria-label="'+a.map(([w,t])=>w+' persen '+t).join(', ')+'">'+a.map(([w],i)=>'<p style="flex:'+w+' 1 0;background:'+C[i][0]+';color:'+C[i][1]+'">'+w+'%</p>').join('')+'</div></div>'+
  '<div class="rl">'+a.map(([w,t,sm],i)=>'<div><i style="background:'+C[i][0]+'"></i><b>'+w+'%</b><span>'+t+(sm?'<small>'+sm+'</small>':'')+'</span></div>').join('')+'</div>';
 const tb=(l,dk)=>'<div class="tb"><span'+(dk?'':' style="color:#112D69"')+'>'+l+'</span><span class="n"></span></div>';
-
-/* slide builders: lt = white grid, dk = navy */
-const prompt=(i,t,lead)=>({c:'lt pr',h:tb('PROMPT '+(i+1)+' / 4 · '+STN[i].toUpperCase())+
- '<div class="body"><div><div class="sq" style="width:112px;height:112px;font-size:64px">0'+(i+1)+'</div><h2 class="h1" style="margin-top:40px">'+t+'</h2><p class="lead">'+lead+'</p></div>'+
- '<div class="card"><div class="top"><span>TEMPEL DI OPENCODE</span><button class="cp" data-i="'+i+'">Salin prompt</button></div><pre tabindex="0">'+esc(PR[i])+'</pre></div></div>'});
-const section=(i,a,b,line)=>({c:'dk sec',h:'<div class="dots" aria-hidden="true"></div>'+tb('',1)+
+const section=(i,a,b,tags)=>({c:'dk sec',h:'<div class="dots" aria-hidden="true"></div>'+tb('',1)+
  '<div class="wrap"><p class="sq">0'+(i+1)+'</p><h2>'+a+'</h2><p class="it big2">'+b+'</p></div>'+
- '<div class="tags">'+line.map(t=>'<p>'+t+'</p>').join('')+'</div>'});
+ '<div class="tags">'+tags.map(t=>'<p>'+t+'</p>').join('')+'</div>'});
 
 const S=[
  {c:'dk cover',h:'<div class="dots" aria-hidden="true"></div>'+
@@ -283,7 +282,7 @@ const S=[
   '<div class="gsdi" role="img" aria-label="GSDI, Gerakan Solidaritas Digital Indonesia"><b>GSDI</b><span>Gerakan Solidaritas<br>Digital Indonesia</span></div><i></i>'+
   '<img src="assets/garuda-spark.png" alt="Garuda Spark Innovation Hub by Komdigi" style="height:48px"></div>'+
   '<p class="date">DEMO DAY · SABTU, 12 DESEMBER 2026</p>'+
-  '<div class="ttl"><p class="kk">SESI PITCH · MINI HACKATHON</p><h1>Pitch your</h1><p class="it big2">MVP</p></div>'+
+  '<div class="ttl"><p class="kk">SESI PITCH · BIKIN DECK PAKAI AI</p><h1>Pitch your</h1><p class="it big2">MVP</p></div>'+
   '<div class="foot"><p>Free Workshop &amp; Mini Hackathon</p><p>Gotong Royong Desa Berdaya</p></div>'+
   '<p class="loc"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Garuda Spark Innovation Hub, Yogyakarta</p>'},
  {c:'lt',h:tb('PEMBUKA')+'<div class="body"><p class="kick">Pernah kayak gini?</p>'+
@@ -291,9 +290,9 @@ const S=[
   '<div class="ba"><p class="who">AI</p>Siap! Aplikasi kalian sudah dipakai <u>5.000 warga</u> di <u>12 desa</u> dan menghemat anggaran desa hingga <u>Rp2 miliar per tahun</u>…</div></div>'+
   '<h2 class="h1" style="margin-top:50px">Angkanya <span class="it">dari mana?</span></h2>'+
   '<p class="lead" style="margin-top:16px">AI nggak tahu data kalian, jadi dia isi sendiri. Juri pasti nanya ini.</p></div>'},
- {c:'lt',h:tb('AGENDA')+'<div class="body"><h2 class="h1">Empat langkah <span class="it">sebelum tampil.</span></h2>'+
-  '<p class="lead">Semuanya di OpenCode, langsung di folder project kalian.</p>'+
-  '<div class="steps">'+[['Pahami','AI baca project kalian'],['Narasi','fitur jadi cerita buat warga'],['Deck','maks. 5 slide, satu file HTML'],['Latihan','ditanya-tanya juri versi AI']]
+ {c:'lt',h:tb('AGENDA')+'<div class="body"><h2 class="h1">Hari ini kita <span class="it">bikin deck.</span></h2>'+
+  '<p class="lead">Pakai OpenCode, langsung dari folder project kalian.</p>'+
+  '<div class="steps">'+[['Bikin','satu prompt, AI baca project lalu bikin deck.html'],['Rapikan','benerin draf pertama pakai prompt pendek'],['Siap tampil','simpan PDF, siapin cadangan, cek terakhir']]
    .map(([b,s],i)=>'<div><p class="sq">0'+(i+1)+'</p><b>'+b+'</b><span>'+s+'</span></div>').join('')+
   '<div class="goal"><b>Showcase</b><span>10 menit per tim di depan juri</span></div></div></div>'},
  {c:'lt',h:tb('ATURAN SHOWCASE')+'<div class="body"><h2 class="h1">Tiap tim dapat <span class="it">10 menit.</span></h2>'+
@@ -307,41 +306,50 @@ const S=[
   '<div class="duo"><div class="a"><b>Sudah dites</b><span>Tunjukkan. Sebut juga dites ke siapa.</span></div><div class="b"><b>Masih simulasi</b><span>Nggak masalah, asal disebut.</span></div></div>'+
   note('Deploy nggak wajib. Tapi harus ada yang bisa didemoin, konsep doang nggak cukup.')+'</div>'},
 
- section(0,'Pahami','solusinya',['Mode Plan','AI cuma baca','Prompt 1']),
- {c:'lt',h:tb('01 · PAHAMI')+'<div class="body"><p class="kick">Mode Plan, AI cuma baca</p><h2 class="h1">Buka OpenCode <span class="it">di folder project.</span></h2>'+
-  rows([['Baca','kode, README, catatan, screenshot'],['Pisahin','mana yang udah dites, mana yang masih simulasi'],['Jangan','file .env atau apa pun yang ada API key-nya'],['Bukan kode?','kumpulin screenshot, contoh output, dan prompt ke satu folder']])+
-  note('Pindah mode Plan dan Build pakai <code class="i">Tab</code>.')+'</div>'},
- prompt(0,'Pahami solusi saya','Pakai mode Plan. Isi yang di dalam kurung siku dulu.'),
+ section(0,'Bikin','deck-nya',['Mode Build','Satu prompt','pitch/deck.html']),
+ {c:'lt',h:tb('01 · BIKIN')+'<div class="body"><p class="kick">Contoh urutan, boleh kalian ubah</p><h2 class="h1">Lima slide, <span class="it">isinya apa?</span></h2>'+
+  '<div class="guide">'+[
+   ['Masalah','siapa yang kena, dan gimana kalian tahu itu beneran','K1 · 35%'],
+   ['Solusi','apa yang kalian bikin, dan kenapa pas buat desa itu','K1 · 30% + 20%'],
+   ['Demo','screenshot atau demo langsung, bukan gambar karangan','DEMO WAJIB'],
+   ['Peran AI','prompt, output, dan waktu AI salah terus kalian benerin','K2 · 30% + 30% + 25%'],
+   ['Langkah berikutnya','yang udah dites, yang masih simulasi, uji coba pertama di mana','K1 · 15%']]
+   .map(([b,s,k],i)=>'<div><p class="sq">'+(i+1)+'</p><b>'+b+'</b><span>'+s+'</span><em>'+k+'</em></div>').join('')+'</div></div>'},
+ {c:'lt',h:tb('01 · BIKIN')+'<div class="body"><p class="kick">Judul slide</p><h2 class="h1">Judulnya langsung <span class="it">ke intinya.</span></h2>'+
+  '<div class="vs"><div class="bad"><p class="lab">KURANG</p><p class="t">Latar Belakang</p><p class="t">Fitur Aplikasi</p><p class="t">Teknologi yang Digunakan</p></div>'+
+  '<div class="good"><p class="lab">LEBIH JELAS</p><p class="t">Rekap bantuan desa masih ditulis tangan</p><p class="t">Sekdes bisa cek siapa yang belum dapat bantuan</p><p class="t">AI bantu ngecek data dobel, kami cek ulang manual</p></div></div>'+
+  note('Kalau judul slide dibaca berurutan, juri udah nangkep ceritanya.',HELP)+'</div>'},
+ {c:'lt',h:tb('01 · BIKIN')+'<div class="body"><p class="kick">Sebelum jalanin prompt</p><h2 class="h1">Siapin bahannya <span class="it">dulu.</span></h2>'+
+  '<div class="mat">'+[
+   ['Screenshot','layar aplikasi kalian yang asli, 3 sampai 5 gambar','pitch/demo-1.png'],
+   ['Bukti AI','prompt, hasil AI, dan perbaikan dari riwayat OpenCode waktu Build Day','pitch/bukti-ai.png'],
+   ['Catatan','desa sasaran, siapa yang udah diajak ngobrol atau nyoba','README.md']]
+   .map(([b,s,c],i)=>'<div><p class="sq">'+(i+1)+'</p><b>'+b+'</b><span>'+s+'</span><code>'+c+'</code></div>').join('')+'</div>'+
+  note('Cek screenshot-nya dulu. Jangan sampai ada API key atau data warga asli yang kelihatan.')+'</div>'},
+ {c:'lt pr',h:tb('01 · BIKIN · PROMPT UTAMA')+
+  '<div class="body"><div><h2 class="h1">Bikin deck dari <span class="it">folder project.</span></h2>'+
+  '<div class="steps3"><p><b>1</b>Buka OpenCode di folder project, mode Build</p><p><b>2</b>Isi kurung siku di baris terakhir</p><p><b>3</b>Tempel, jalanin. Kalau AI nanya, jawab dulu</p><p><b>4</b>Buka pitch/deck.html di browser</p></div></div>'+
+  '<div class="card"><div class="top"><span>TEMPEL DI OPENCODE</span><button class="cp" data-i="0">Salin prompt</button></div><pre tabindex="0">'+esc(MAIN)+'</pre></div></div>'},
 
- section(1,'Susun','narasinya',['Mode Build','pitch/narasi.md','Prompt 2']),
- {c:'lt',h:tb('02 · NARASI')+'<div class="body"><p class="kick">Contoh: aplikasi data warga dari Sesi 2</p><h2 class="h1">Warganya <span class="it">dapat apa?</span></h2>'+
-  '<div class="fb" style="border:0;margin-top:40px"><div class="th"><span>FITUR</span><span></span><span>BUAT WARGA</span></div></div><div class="fb" style="margin-top:0">'+
-  [['Daftar warga yang bisa dicari','Sekdes tahu siapa yang belum dapat bantuan'],['Status bantuan per warga','Bantuan nggak dobel, nggak ada yang kelewat'],['Ekspor ke Excel','Rekap bulanan nggak perlu ketik ulang']]
-   .map(([f,m])=>'<div class="r"><span class="f">'+f+'</span>'+ARW+'<span class="m">'+m+'</span></div>').join('')+'</div>'+
-  note('Terus cek: HP warganya kuat? Sinyalnya ada? Bisa dipakai orang yang jarang pegang aplikasi?',HELP)+'</div>'},
- prompt(1,'Susun narasi dan isi slide','Ganti ke mode Build. Hasilnya masuk ke pitch/narasi.md.'),
+ section(1,'Rapikan','hasilnya',['Draf pertama','Prompt pendek','Cek ulang']),
+ {c:'lt',h:tb('02 · RAPIKAN')+'<div class="body"><p class="kick">Draf pertama AI jarang langsung jadi</p><h2 class="h1">Sebelum dan <span class="it">sesudah.</span></h2>'+
+  '<div class="cmp"><div class="bad"><p class="lab"><span>DRAF PERTAMA</span><span>SLIDE 1</span></p>'+
+  '<div class="mini m1"><h3>Latar Belakang</h3><ul><li>Desa memiliki banyak data warga yang perlu dikelola dengan baik</li><li>Pengelolaan data secara manual kurang efisien dan rawan kesalahan</li><li>Aplikasi kami sudah dipakai <u>5.000 warga</u></li><li>Digitalisasi merupakan langkah penting menuju desa maju</li><li>Teknologi AI dapat meningkatkan efisiensi pelayanan publik</li><li>Diperlukan solusi yang inovatif dan berkelanjutan</li></ul></div>'+
+  '<div class="why"><p>Judulnya nggak bilang apa-apa</p><p>Teks kekecilan, kebanyakan</p><p>Angkanya karangan AI</p></div></div>'+
+  '<div class="good"><p class="lab"><span>SETELAH DIRAPIKAN</span><span>SLIDE 1</span></p>'+
+  '<div class="mini m2"><div><h3>Rekap bantuan desa masih ditulis tangan</h3><p>Sekdes ngecek satu-satu tiap bulan. Kami ngobrol sama 2 perangkat desa.</p><span class="tag">Masih simulasi</span></div><div class="shot">SCREENSHOT:<br>buku rekap bantuan</div></div>'+
+  '<div class="why"><p>Judulnya langsung masalah</p><p>Satu gambar asli</p><p>Statusnya disebut</p></div></div></div></div>'},
+ {c:'lt',h:tb('02 · RAPIKAN')+'<div class="body"><p class="kick">Lanjut di sesi OpenCode yang sama</p><h2 class="h1">Prompt pendek <span class="it">buat benerin.</span></h2>'+
+  '<div class="fx">'+FX.map(([t,p],i)=>'<div><p><b>'+t+'</b>'+esc(p)+'</p><button class="cp2" data-i="'+(i+1)+'">Salin</button></div>').join('')+'</div></div>'},
+ {c:'lt',h:tb('02 · RAPIKAN · CADANGAN')+'<div class="body"><p class="kick">Kredit OpenRouter habis?</p><h2 class="h1">Pakai <span class="it">Gemini.</span></h2>'+
+  rows([['Upload','README, catatan, screenshot ke gemini.google.com. Jangan ada API key.'],['Tempel','prompt utama. Ganti “folder ini” jadi “file yang saya lampirkan”.'],['Simpan','minta kode HTML-nya ditulis di chat, salin ke file deck.html di folder pitch/.']])+
+  note('Biar hemat kredit: jalanin prompt utama dan semua prompt pendek di satu sesi OpenCode.')+'</div>'},
 
- section(2,'Bikin','deck-nya',['Maks. 5 slide','pitch/deck.html','Prompt 3']),
- {c:'lt',h:tb('03 · DECK')+'<div class="body"><p class="kick">Mode Build, AI cuma nulis ke folder pitch/</p><h2 class="h1">Strukturnya <span class="it">bebas.</span></h2>'+
-  '<p class="lead" style="margin-top:16px">Yang penting dua kategori penilaian kejawab.</p>'+
-  '<div class="five" role="img" aria-label="Maksimal lima slide"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i class="x"></i><em>MAKS. 5</em></div>'+
-  rows([['Satu file','pitch/deck.html, buka langsung di browser'],['Screenshot','pakai yang asli dari aplikasi kalian'],['Naskah','dipisah di pitch/naskah.md']])+'</div>'},
- prompt(2,'Buat deck HTML','Hasilnya pitch/deck.html. Buka di browser, tekan F11.'),
- {c:'lt',h:tb('03 · DECK')+'<div class="body"><p class="kick">Buat Kategori 2</p><h2 class="h1">Siapin bukti <span class="it">pakai AI.</span></h2>'+
-  '<div class="ev3">'+[['Prompt','yang kalian pakai pas Build Day'],['Output','hasil AI-nya, apa adanya'],['Perbaikan','waktu AI salah, terus kalian benerin']].map(([b,s],i)=>'<div><p class="sq">'+(i+1)+'</p><b>'+b+'</b><span>'+s+'</span></div>').join('')+'</div>'+
-  note('Ambil dari riwayat OpenCode waktu Build Day. Cek dulu, jangan sampai ada API key yang kelihatan.')+'</div>'},
-
- section(3,'Latihan','tanya jawab',['Juri versi AI','pitch/latihan-juri.md','Prompt 4']),
- {c:'lt',h:tb('04 · LATIHAN')+'<div class="body"><p class="kick">Juri versi AI</p><h2 class="h1">Siapin 5 menit <span class="it">tanya jawab.</span></h2>'+
-  rows([['Nilai','pitch kalian, pakai kriteria resmi'],['Tanya','10 pertanyaan susah plus cara jawabnya'],['Naskah','5 menit, dibagi buat 2 orang']])+
-  note('Habis itu latihan ngomong beneran pakai timer.')+'</div>'},
- prompt(3,'Jadi pitch coach saya','Lanjut di sesi yang sama, biar AI masih ingat kriterianya.'),
-
- {c:'lt',h:tb('CADANGAN')+'<div class="body"><p class="kick">Kredit OpenRouter habis?</p><h2 class="h1">Pakai <span class="it">Gemini.</span></h2>'+
-  rows([['Upload','README, catatan, screenshot ke gemini.google.com. Jangan ada API key.'],['Pakai','Prompt 1, 2, 4. Ganti “folder ini” jadi “file yang saya lampirkan”.'],['Skip','Prompt 3. Isi slide-nya salin ke tool presentasi biasa.']])+
-  note('Biar hemat: jalanin semua prompt di satu sesi OpenCode.')+'</div>'},
- {c:'lt',h:tb('SEBELUM TAMPIL')+'<div class="body"><h2 class="h1">Cek dulu. <span id="cnt">0/10</span></h2>'+
-  '<div class="cl">'+['Deck maks. 5 slide, ringkasan udah ada','Pitch plus demo pas 5 menit','Masalahnya udah dicek ke orangnya','Ada bukti AI: prompt, output, perbaikan','Yang dites dan yang simulasi udah disebut','Nggak ada klaim yang dilebih-lebihkan','Nggak ada API key di deck, screenshot, repo','Data pribadi cuma data contoh','Dua-duanya tahu bagian ngomongnya','Ada backup demo: screenshot, PDF, atau video']
+ section(2,'Siap','tampil',['F11','Simpan PDF','Cadangan']),
+ {c:'lt',h:tb('03 · SIAP TAMPIL')+'<div class="body"><p class="kick">Laptop panitia bisa beda sama punya kalian</p><h2 class="h1">Simpan, terus <span class="it">bikin cadangan.</span></h2>'+
+  rows([['Presentasi','buka pitch/deck.html di Chrome, tekan F11, pindah pakai panah'],['PDF','Ctrl+P, pilih Save as PDF, Landscape, centang Background graphics'],['Screenshot','tiap slide, buat jaga-jaga kalau file-nya nggak kebuka'],['Demo','rekam video pendek demonya, kalau internet di lokasi lemot'],['Bawa','simpan di Google Drive dan flashdisk']])+'</div>'},
+ {c:'lt',h:tb('03 · SIAP TAMPIL')+'<div class="body"><h2 class="h1">Cek dulu. <span id="cnt">0/10</span></h2>'+
+  '<div class="cl">'+['Deck maks. 5 slide, ringkasan udah ada','Pitch plus demo pas 5 menit','Masalahnya udah dicek ke orangnya','Ada bukti AI: prompt, output, perbaikan','Yang dites dan yang simulasi udah disebut','Nggak ada angka atau klaim karangan','Nggak ada API key di deck, screenshot, repo','Data pribadi cuma data contoh','Huruf kebaca dari belakang ruangan','Ada cadangan: PDF, screenshot, video']
    .map(t=>'<button aria-pressed="false">'+t+'</button>').join('')+'</div></div>'},
  {c:'dk end',h:'<div class="dots" aria-hidden="true"></div>'+tb('PENUTUP',1)+
   '<div class="wrap"><h2>Sampai ketemu</h2><p class="it big2">di panggung.</p><p class="lead">Semua prompt ada di link ini. Buka lagi kapan aja.</p></div>'},
@@ -368,8 +376,8 @@ let tx=null;addEventListener('touchstart',e=>{tx=e.target.closest('pre,.cl')?nul
 addEventListener('touchend',e=>{if(tx==null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)go(ci+(d<0?1:-1));tx=null});
 function copy(t){if(navigator.clipboard&&isSecureContext)return navigator.clipboard.writeText(t);
  return new Promise((ok,no)=>{const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy')?ok():no()}catch(x){no(x)}a.remove()})}
-box.addEventListener('click',e=>{const b=e.target.closest('.cp');
- if(b){copy(PR[+b.dataset.i]).then(()=>{b.textContent='Tersalin';b.classList.add('ok')},()=>{b.textContent='Pilih teks, salin manual'}).finally(()=>setTimeout(()=>{b.textContent='Salin prompt';b.classList.remove('ok')},2400));return}
+box.addEventListener('click',e=>{const b=e.target.closest('.cp,.cp2');
+ if(b){const lbl=b.textContent;copy(ALL[+b.dataset.i]).then(()=>{b.textContent='Tersalin';b.classList.add('ok')},()=>{b.textContent='Salin manual'}).finally(()=>setTimeout(()=>{b.textContent=lbl;b.classList.remove('ok')},2400));return}
  const c=e.target.closest('.cl button');if(c){c.setAttribute('aria-pressed',c.getAttribute('aria-pressed')!='true');
   const n=box.querySelectorAll('.cl button[aria-pressed=true]').length;$('cnt').textContent=n==10?'Siap!':n+'/10'}});
 go((+(location.hash.slice(1))||1)-1);
