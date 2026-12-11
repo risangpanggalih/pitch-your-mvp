@@ -176,6 +176,28 @@ code.i{font:500 .82em Plex,monospace;background:var(--grid);border:1px solid var
 .end h2{font-weight:800;letter-spacing:-.055em;font-size:170px;line-height:.9}
 .end .big2{font-size:220px;line-height:.95}
 .end .lead{color:var(--mist);margin-top:40px}
+/* final evaluation */
+.ev .body{top:120px}
+.evg{display:grid;grid-template-columns:1fr 600px;gap:56px;margin-top:30px}
+.evl{border-top:3px solid var(--navy)}
+.evr{display:grid;grid-template-columns:210px 1fr;gap:28px;align-items:baseline;padding:16px 0;border-bottom:1.5px solid var(--line)}
+.evr>b{font-weight:800;letter-spacing:-.03em;font-size:32px}
+.evr span{display:block;font-size:25px;line-height:1.35;color:var(--ink2)}
+.ep{display:flex;gap:16px;align-items:center;margin-top:10px}
+.ep code{flex:1;font:400 18px/1.4 Plex,monospace;background:var(--grid);border:1.5px solid var(--line);padding:8px 14px;color:var(--navy)}
+.evs{background:var(--navy);color:#fff;padding:34px 38px;align-self:start}
+.evh{font:600 19px Plex,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--sky)}
+.evh+*{margin-top:12px}
+.evt{font-size:27px;line-height:1.4;color:#fff;margin-bottom:34px}
+.evs ul{margin:12px 0 0;padding:0;list-style:none}
+.evs li{position:relative;padding-left:26px;font-size:23px;line-height:1.4;color:var(--mist);margin-top:12px}
+.evs li::before{content:'';position:absolute;left:0;top:13px;width:11px;height:11px;background:var(--blue)}
+.cl .own{display:flex;align-items:center;gap:22px;padding:19px 4px;border-bottom:1.5px solid var(--line);font-weight:600;font-size:29px;color:var(--muted)}
+.cl .own::before{content:'';flex:none;width:34px;height:34px;border:3px dashed var(--muted)}
+.nums.n2{grid-template-columns:repeat(2,1fr);max-width:1200px}
+.mono{margin-top:26px;font:500 24px/1.35 Plex,monospace;color:var(--ink2);max-width:1500px}
+.row strong{color:var(--navy)}
+.end .bye{margin-top:44px;font-weight:800;font-size:54px;letter-spacing:-.04em;color:var(--mist)}
 /* nav */
 .nav{position:absolute;right:96px;bottom:44px;display:flex;gap:10px;z-index:5}
 .nav button{width:56px;height:56px;border:2px solid var(--navy);background:#fff;cursor:pointer;display:grid;place-items:center;color:var(--navy)}
@@ -200,70 +222,94 @@ const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 const HELP='<svg aria-hidden="true" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#4A6CE0" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.6 2.6 0 0 1 5 .9c0 1.7-2.5 2.3-2.5 3.9M12 17h.01"/></svg>';
 const INFO='<svg aria-hidden="true" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#4A6CE0" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></svg>';
 
-/* the one main prompt: read the project, write the story, build the deck */
-const MAIN=`Kamu adalah konsultan pitch hackathon yang berpengalaman.
+/* the one main prompt, written like a brief for an agent: goal, context, what to read, limits, steps, report */
+const MAIN=`GOAL
+Build a draft pitch deck for the Mini Hackathon "Gotong Royong Desa
+Berdaya" showcase: one file, pitch/deck.html, max 5 slides, for a
+5-minute pitch. Write all slide text in Bahasa Indonesia.
 
-Folder ini berisi solusi yang kami bangun untuk Mini Hackathon
-Gotong Royong Desa Berdaya. Baca kode, README, catatan, dan screenshot
-di folder ini. JANGAN membaca file .env atau file apa pun yang berisi
-API key, password, atau data pribadi.
+CONTEXT
+This folder holds the solution our team built on Build Day.
+Showcase: 5 minutes pitch + demo, then 5 minutes of judges' Q&A.
+Required flow: problem & user → solution → demo.
+Judges score two categories:
+- Most Relevant for the Village: problem understanding & confirmation
+  35%, solution fit 30%, fit with real conditions (devices,
+  connectivity, skills, language) 20%, first-trial feasibility 15%.
+- Best Use of AI: right role for AI 30%, evidence of AI use 30%,
+  quality checks & fixes 25%, clarity & repeatability 15%.
 
-LANGKAH 1. Pahami solusi ini apa adanya:
-- Masalah apa yang diselesaikan, dialami oleh siapa di desa, dan
-  bukti apa yang menunjukkan masalah itu nyata.
-- Bagian yang SUDAH DIUJI dan bagian yang MASIH SIMULASI atau rencana.
-- Apakah realistis dipakai di desa: perangkat, koneksi, keterampilan
-  pengguna, dan bahasa.
-- Bagaimana AI dipakai, dan bukti apa yang ada (prompt, output, log).
-Kalau ada informasi penting yang tidak ada di folder ini, tanyakan
-dulu ke kami sebelum lanjut.
+WHAT TO READ
+README, code, notes, and images in this folder and in pitch/.
+Do NOT open .env or any file with API keys, passwords, or personal data.
 
-LANGKAH 2. Tulis pitch/narasi.md berisi isi deck MAKSIMAL 5 SLIDE.
-Untuk tiap slide: judul yang langsung menyebut intinya, maksimal
-3 poin singkat, screenshot yang dipakai, dan naskah bicara singkat.
-Di akhir file, tulis ringkasan solusi maksimal 1 paragraf.
+CONSTRAINTS
+- Never invent numbers, testimonials, user counts, or trial results.
+  If the data isn't here, write [PERLU DATA].
+- Don't claim it's ready to deploy. Say what's been tested and what
+  is still a simulation.
+- No fake images or mockups. If a screenshot is missing, put a box
+  labelled "SCREENSHOT: ...".
+- Only write files inside pitch/. Don't touch anything else.
 
-Aturan showcase:
-- 5 menit pitch dan demo, lalu 5 menit tanya jawab.
-- Alur: masalah & pengguna → solusi → demo solusi.
-- Sebutkan bagian mana yang sudah diuji dan mana yang masih simulasi.
-- Jangan mengklaim solusi siap di-deploy.
+HOW TO WORK
+1. Read first. Summarise what you understood (problem, user, solution,
+   AI's role, test status) and list what's missing.
+   STOP and ask us before going further.
+2. After we answer, write pitch/narasi.md: for each slide, a title that
+   states the point, max 3 bullets, the image to use, speaker notes.
+3. Turn it into pitch/deck.html: one file, CSS & JS inline, no
+   internet libraries, arrow keys to move, large text.
+   Put speaker notes in pitch/naskah.md, not on the slides.
 
-Juri menilai dua kategori:
-Kategori 1, Solusi Paling Relevan untuk Desa: pemahaman dan konfirmasi
-masalah (35%), kesesuaian solusi dengan kebutuhan (30%), kesesuaian
-dengan kondisi nyata: perangkat, koneksi, keterampilan, bahasa (20%),
-kelayakan uji coba pertama (15%).
-Kategori 2, Pemanfaatan AI Paling Tepat Guna: ketepatan peran AI (30%),
-bukti penggunaan AI (30%), pengecekan kualitas dan perbaikan (25%),
-kejelasan dan keterulangan (15%).
+REPORT BACK
+Files created, parts still marked [PERLU DATA] or SCREENSHOT,
+and any claims we should double-check.
 
-LANGKAH 3. Ubah narasi itu jadi satu file pitch/deck.html:
-- Satu slide per layar, pindah slide dengan panah kiri/kanan.
-- Huruf besar, teks sedikit, mudah dibaca dari belakang ruangan.
-- Semua CSS dan JavaScript di dalam file itu, tanpa library dari internet.
-- Pakai screenshot dari folder pitch/. Kalau belum ada, beri kotak
-  penanda bertuliskan "SCREENSHOT: ...".
-- Jangan membuat gambar atau mockup produk palsu.
-- Naskah bicara jangan ditampilkan di slide. Simpan di pitch/naskah.md.
-
-Jangan mengarang statistik, testimoni, jumlah pengguna, atau hasil uji coba.
-Jangan pernah menulis API key atau data pribadi.
-Hanya tulis file di folder pitch/. Jangan ubah file lain.
-
-Info tambahan dari tim: [desa atau komunitas sasaran, siapa yang sudah
-diajak bicara atau mencoba solusi ini, dan bukti lain yang tidak ada di folder]`;
+TEAM INFO
+Target village/community: [...]
+Who we've talked to / who has tried it: [...]
+Other evidence not in this folder: [...]`;
 
 /* small follow-ups after the first draft */
 const FX=[
- ['Teks kebanyakan','Slide [NOMOR] kebanyakan teks. Ringkas jadi maksimal 3 poin, tiap poin maksimal 8 kata. Pindahkan sisanya ke pitch/naskah.md.'],
- ['Huruf kekecilan','Perbesar semua huruf di pitch/deck.html supaya kebaca dari belakang ruangan. Judul minimal 56px, isi minimal 30px.'],
- ['Pasang screenshot','Ganti kotak "SCREENSHOT" di slide [NOMOR] dengan gambar pitch/[NAMA-FILE].png. Gambarnya jangan terpotong atau gepeng.'],
- ['Cek klaim','Cek semua angka dan klaim di deck. Yang tidak ada sumbernya di folder ini, hapus atau tandai [PERLU DICEK].'],
- ['Tandai simulasi','Tambahkan label kecil "Simulasi" di bagian yang belum dites ke pengguna sebenarnya.'],
- ['Cek keamanan','Cek pitch/deck.html dan pitch/naskah.md. Kalau ada API key, token, password, atau data pribadi, hapus dan beri tahu kami di mana.'],
+ ['Teks kebanyakan','Slide [NUMBER] has too much text. Cut it to max 3 bullets, max 8 words each. Move the rest to pitch/naskah.md.'],
+ ['Huruf kekecilan','Make all text in pitch/deck.html bigger so it can be read from the back of the room. Titles at least 56px, body at least 30px.'],
+ ['Pasang screenshot','Replace the "SCREENSHOT" box on slide [NUMBER] with the image pitch/[FILE-NAME].png. Don\'t crop or stretch it.'],
+ ['Cek klaim','Check every number and claim in the deck. If it has no source in this folder, remove it or mark it [PERLU DICEK].'],
+ ['Tandai simulasi','Add a small "Simulasi" label to every part that hasn\'t been tested with real users yet.'],
+ ['Cek keamanan','Check pitch/deck.html and pitch/naskah.md. If there is any API key, token, password, or personal data, remove it and tell us where it was.'],
 ];
-const ALL=[MAIN,...FX.map(f=>f[1])];
+/* final check, run in a NEW session */
+const EV=`Act as a hackathon judge. Read pitch/deck.html and pitch/naskah.md.
+Do not edit any files.
+
+Score the deck 1-5 on each point below. For each score, give one
+line of reason and name the slide it comes from.
+
+Category 1, Most Relevant for the Village:
+- problem understanding & confirmation (35%)
+- solution fit with the need (30%)
+- fit with real conditions: devices, connectivity, skills, language (20%)
+- first-trial feasibility (15%)
+Category 2, Best Use of AI:
+- right role for AI (30%)
+- evidence of AI use (30%)
+- quality checks & fixes (25%)
+- clarity & repeatability (15%)
+
+Then list the 3 changes that would raise our score the most.`;
+const RT=`Act as a skeptical judge who has never seen our project and
+doesn't believe it works yet. Read pitch/deck.html and pitch/naskah.md.
+Do not edit any files.
+
+Give us the 5 hardest questions you would ask in Q&A. Focus on:
+- Is the problem real, and how do we know?
+- Will it work with village devices, connectivity, and skills?
+- What exactly does the AI do, and how did we check its output?
+For each question, say which slide makes it easy to attack and why.
+Don't be nice.`;
+const ALL=[MAIN,...FX.map(f=>f[1]),EV,RT];
 
 const rows=a=>'<div class="rows">'+a.map(([b,s])=>'<div class="row"><b>'+b+'</b><span>'+s+'</span></div>').join('')+'</div>';
 const note=(t,ic)=>'<div class="note">'+(ic||INFO)+'<p>'+t+'</p></div>';
@@ -271,10 +317,9 @@ const C=[['#112D69','#fff'],['#4A6CE0','#fff'],['#8FA6EE','#112D69'],['#C9D2EC',
 const rubric=a=>'<div class="bw"><div class="lab"><span>BOBOT PENILAIAN</span><span>100%</span></div>'+
  '<div class="bar" role="img" aria-label="'+a.map(([w,t])=>w+' persen '+t).join(', ')+'">'+a.map(([w],i)=>'<p style="flex:'+w+' 1 0;background:'+C[i][0]+';color:'+C[i][1]+'">'+w+'%</p>').join('')+'</div></div>'+
  '<div class="rl">'+a.map(([w,t,sm],i)=>'<div><i style="background:'+C[i][0]+'"></i><b>'+w+'%</b><span>'+t+(sm?'<small>'+sm+'</small>':'')+'</span></div>').join('')+'</div>';
-const tb=(l,dk)=>'<div class="tb"><span'+(dk?'':' style="color:#112D69"')+'>'+l+'</span><span class="n"></span></div>';
-const section=(i,a,b,tags)=>({c:'dk sec',h:'<div class="dots" aria-hidden="true"></div>'+tb('',1)+
- '<div class="wrap"><p class="sq">0'+(i+1)+'</p><h2>'+a+'</h2><p class="it big2">'+b+'</p></div>'+
- '<div class="tags">'+tags.map(t=>'<p>'+t+'</p>').join('')+'</div>'});
+const tb=(l,dk)=>'<div class="tb"><span'+(dk?'':' style="color:#112D69"')+'>'+(l||'')+'</span><span class="n"></span></div>';
+const section=(i,t)=>({c:'dk sec',h:'<div class="dots" aria-hidden="true"></div>'+tb('',1)+
+ '<div class="wrap"><p class="sq">0'+(i+1)+'</p><h2>'+t+'</h2></div>'});
 
 const S=[
  {c:'dk cover',h:'<div class="dots" aria-hidden="true"></div>'+
@@ -282,77 +327,85 @@ const S=[
   '<div class="gsdi" role="img" aria-label="GSDI, Gerakan Solidaritas Digital Indonesia"><b>GSDI</b><span>Gerakan Solidaritas<br>Digital Indonesia</span></div><i></i>'+
   '<img src="assets/garuda-spark.png" alt="Garuda Spark Innovation Hub by Komdigi" style="height:48px"></div>'+
   '<p class="date">DEMO DAY · SABTU, 12 DESEMBER 2026</p>'+
-  '<div class="ttl"><p class="kk">SESI PITCH · BIKIN DECK PAKAI AI</p><h1>Pitch your</h1><p class="it big2">MVP</p></div>'+
+  '<div class="ttl"><h1>Pitch your</h1><p class="it big2">MVP</p></div>'+
   '<div class="foot"><p>Free Workshop &amp; Mini Hackathon</p><p>Gotong Royong Desa Berdaya</p></div>'+
   '<p class="loc"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Garuda Spark Innovation Hub, Yogyakarta</p>'},
- {c:'lt',h:tb('PEMBUKA')+'<div class="body"><p class="kick">Pernah kayak gini?</p>'+
-  '<div class="chat"><div class="bu"><p class="who">KALIAN</p>Bikinin pitch deck buat aplikasi kami, yang keren ya.</div>'+
-  '<div class="ba"><p class="who">AI</p>Siap! Aplikasi kalian sudah dipakai <u>5.000 warga</u> di <u>12 desa</u> dan menghemat anggaran desa hingga <u>Rp2 miliar per tahun</u>…</div></div>'+
+ {c:'lt',h:tb()+'<div class="body"><p class="kick">Hal yang sering terjadi</p>'+
+  '<div class="chat"><div class="bu"><p class="who">KALIAN</p>Buatkan pitch deck untuk aplikasi ini, yang keren ya.</div>'+
+  '<div class="ba"><p class="who">AI</p>Siap! Aplikasi sudah dipakai <u>5.000 warga</u> di <u>12 desa</u> dan menghemat anggaran desa hingga <u>Rp2 miliar per tahun</u>…</div></div>'+
   '<h2 class="h1" style="margin-top:50px">Angkanya <span class="it">dari mana?</span></h2>'+
-  '<p class="lead" style="margin-top:16px">AI nggak tahu data kalian, jadi dia isi sendiri. Juri pasti nanya ini.</p></div>'},
- {c:'lt',h:tb('AGENDA')+'<div class="body"><h2 class="h1">Hari ini kita <span class="it">bikin deck.</span></h2>'+
-  '<p class="lead">Pakai OpenCode, langsung dari folder project kalian.</p>'+
-  '<div class="steps">'+[['Bikin','satu prompt, AI baca project lalu bikin deck.html'],['Rapikan','benerin draf pertama pakai prompt pendek'],['Siap tampil','simpan PDF, siapin cadangan, cek terakhir']]
+  '<p class="lead" style="margin-top:16px">Tanpa konteks, AI nggak tahu data yang asli jadi dia bisa isi sendiri (angka dummy/placeholder/halusinasi).</p></div>'},
+ {c:'lt',h:tb()+'<div class="body"><h2 class="h1">Step-by-step</h2>'+
+  '<div class="steps">'+[['Bikin draft','Melalui satu initial prompt, AI akan membaca project lalu bikin draft deck'],['Tidy up','Sesuaikan draft pertama pakai prompt yang spesifik untuk edit hal tertentu'],['Final polish','Evaluasi hasil akhir, red-team, lalu simpan PDF']]
    .map(([b,s],i)=>'<div><p class="sq">0'+(i+1)+'</p><b>'+b+'</b><span>'+s+'</span></div>').join('')+
   '<div class="goal"><b>Showcase</b><span>10 menit per tim di depan juri</span></div></div></div>'},
- {c:'lt',h:tb('ATURAN SHOWCASE')+'<div class="body"><h2 class="h1">Tiap tim dapat <span class="it">10 menit.</span></h2>'+
-  '<div class="nums"><div><b>5<small>menit</small></b><span>Pitch dan demo</span></div><div><b>5<small>menit</small></b><span>Tanya jawab juri</span></div><div><b>5<small>slide</small></b><span>Maksimal, plus ringkasan singkat</span></div></div>'+
-  note('Urutannya masalah dan pengguna, solusi, baru demo. Demo boleh working demo, mock-up, atau output AI plus workflow-nya.')+'</div>'},
- {c:'lt',h:tb('JUDGING CRITERIA')+'<div class="body"><div class="hd"><p class="sq">01</p><div><p class="kick">KATEGORI 1 · Solusi Paling Relevan untuk Desa</p><h2 class="h1">Masalahnya <span class="it">beneran ada?</span></h2></div></div>'+
+ {c:'lt',h:tb()+'<div class="body"><h2 class="h1">Durasi Showcase</h2>'+
+  '<div class="nums n2"><div><b>5<small>menit</small></b><span>Pitch dan demo</span></div><div><b>5<small>menit</small></b><span>Tanya jawab juri</span></div></div></div>'},
+ {c:'lt',h:tb('JUDGING CRITERIA')+'<div class="body"><div class="hd"><p class="sq">01</p><div><p class="kick">KATEGORI 1 · Solusi Paling Relevan untuk Desa</p><h2 class="h1">Masalahnya real kah?</h2></div></div>'+
   rubric([[35,'Pemahaman dan konfirmasi masalah'],[30,'Kesesuaian solusi dengan kebutuhan'],[20,'Kesesuaian dengan kondisi nyata','PERANGKAT · KONEKSI · KETERAMPILAN · BAHASA'],[15,'Kelayakan uji coba pertama']])+'</div>'},
- {c:'lt',h:tb('JUDGING CRITERIA')+'<div class="body"><div class="hd"><p class="sq">02</p><div><p class="kick">KATEGORI 2 · Pemanfaatan AI Paling Tepat Guna</p><h2 class="h1">AI-nya <span class="it">kepakai buat apa?</span></h2></div></div>'+
+ {c:'lt',h:tb('JUDGING CRITERIA')+'<div class="body"><div class="hd"><p class="sq">02</p><div><p class="kick">KATEGORI 2 · Pemanfaatan AI Paling Tepat Guna</p><h2 class="h1">AI-nya dipakai buat apa aja?</h2></div></div>'+
   rubric([[30,'Ketepatan peran AI'],[30,'Bukti penggunaan AI'],[25,'Pengecekan kualitas dan perbaikan'],[15,'Kejelasan dan keterulangan']])+'</div>'},
- {c:'lt',h:tb('ATURAN SHOWCASE')+'<div class="body"><h2 class="h1">Masih simulasi? <span class="it">Bilang aja.</span></h2>'+
-  '<div class="duo"><div class="a"><b>Sudah dites</b><span>Tunjukkan. Sebut juga dites ke siapa.</span></div><div class="b"><b>Masih simulasi</b><span>Nggak masalah, asal disebut.</span></div></div>'+
-  note('Deploy nggak wajib. Tapi harus ada yang bisa didemoin, konsep doang nggak cukup.')+'</div>'},
 
- section(0,'Bikin','deck-nya',['Mode Build','Satu prompt','pitch/deck.html']),
- {c:'lt',h:tb('01 · BIKIN')+'<div class="body"><p class="kick">Contoh urutan, boleh kalian ubah</p><h2 class="h1">Lima slide, <span class="it">isinya apa?</span></h2>'+
+ section(0,'Membuat<br>draft deck'),
+ {c:'lt',h:tb()+'<div class="body"><h2 class="h1">Lima slide, isinya apa aja?</h2><p class="kick" style="margin-top:22px">Hanya referensi, isi sebenarnya bebas</p>'+
   '<div class="guide">'+[
-   ['Masalah','siapa yang kena, dan gimana kalian tahu itu beneran','K1 · 35%'],
-   ['Solusi','apa yang kalian bikin, dan kenapa pas buat desa itu','K1 · 30% + 20%'],
-   ['Demo','screenshot atau demo langsung, bukan gambar karangan','DEMO WAJIB'],
-   ['Peran AI','prompt, output, dan waktu AI salah terus kalian benerin','K2 · 30% + 30% + 25%'],
-   ['Langkah berikutnya','yang udah dites, yang masih simulasi, uji coba pertama di mana','K1 · 15%']]
+   ['Masalah','siapa yang mengalami masalah dan bagaimana masalah bisa dibuktikan','K1 · 35%'],
+   ['Solusi','apa solution yang sudah dibuat, apa kaitan solution yang dibuat dengan masalah di desa','K1 · 30% + 20%'],
+   ['Demo','screenshot, rekaman video atau demo langsung',''],
+   ['Peran AI','Bagaimana AI digunakan baik untuk pembuatan solution (vibe coding) atau jika AI digunakan langsung dalam pipeline aplikasi. Contoh: Jelaskan promptnya, output, dan bagaimana hasil dari AI yang kurang sesuai diperbaiki','K2 · 30+30+25%'],
+   ['Langkah berikutnya','Bagian mana yang sudah dites, mana yang masih simulasi. Untuk menjawab kelayakan first-use','K1 · 15%']]
    .map(([b,s,k],i)=>'<div><p class="sq">'+(i+1)+'</p><b>'+b+'</b><span>'+s+'</span><em>'+k+'</em></div>').join('')+'</div></div>'},
- {c:'lt',h:tb('01 · BIKIN')+'<div class="body"><p class="kick">Judul slide</p><h2 class="h1">Judulnya langsung <span class="it">ke intinya.</span></h2>'+
-  '<div class="vs"><div class="bad"><p class="lab">KURANG</p><p class="t">Latar Belakang</p><p class="t">Fitur Aplikasi</p><p class="t">Teknologi yang Digunakan</p></div>'+
-  '<div class="good"><p class="lab">LEBIH JELAS</p><p class="t">Rekap bantuan desa masih ditulis tangan</p><p class="t">Sekdes bisa cek siapa yang belum dapat bantuan</p><p class="t">AI bantu ngecek data dobel, kami cek ulang manual</p></div></div>'+
-  note('Kalau judul slide dibaca berurutan, juri udah nangkep ceritanya.',HELP)+'</div>'},
- {c:'lt',h:tb('01 · BIKIN')+'<div class="body"><p class="kick">Sebelum jalanin prompt</p><h2 class="h1">Siapin bahannya <span class="it">dulu.</span></h2>'+
+ {c:'lt',h:tb()+'<div class="body"><h2 class="h1">Siapkan bahan</h2>'+
   '<div class="mat">'+[
-   ['Screenshot','layar aplikasi kalian yang asli, 3 sampai 5 gambar','pitch/demo-1.png'],
-   ['Bukti AI','prompt, hasil AI, dan perbaikan dari riwayat OpenCode waktu Build Day','pitch/bukti-ai.png'],
-   ['Catatan','desa sasaran, siapa yang udah diajak ngobrol atau nyoba','README.md']]
-   .map(([b,s,c],i)=>'<div><p class="sq">'+(i+1)+'</p><b>'+b+'</b><span>'+s+'</span><code>'+c+'</code></div>').join('')+'</div>'+
-  note('Cek screenshot-nya dulu. Jangan sampai ada API key atau data warga asli yang kelihatan.')+'</div>'},
- {c:'lt pr',h:tb('01 · BIKIN · PROMPT UTAMA')+
-  '<div class="body"><div><h2 class="h1">Bikin deck dari <span class="it">folder project.</span></h2>'+
-  '<div class="steps3"><p><b>1</b>Buka OpenCode di folder project, mode Build</p><p><b>2</b>Isi kurung siku di baris terakhir</p><p><b>3</b>Tempel, jalanin. Kalau AI nanya, jawab dulu</p><p><b>4</b>Buka pitch/deck.html di browser</p></div></div>'+
-  '<div class="card"><div class="top"><span>TEMPEL DI OPENCODE</span><button class="cp" data-i="0">Salin prompt</button></div><pre tabindex="0">'+esc(MAIN)+'</pre></div></div>'},
+   ['Screenshot','tangkapan layar aplikasi yang sudah dibuat, 3 sampai 5 gambar','app.png'],
+   ['Penerapan AI','Cek riwayat OpenCode: prompt, hasil AI, dan perbaikan','ai-usage.png'],
+   ['Sumber Relevan','Data desa sasaran dengan sumber yang kredibel','FILE.md']]
+   .map(([b,s,c],i)=>'<div><p class="sq">'+(i+1)+'</p><b>'+b+'</b><span>'+s+'</span><code>'+c+'</code></div>').join('')+'</div></div>'},
+ {c:'lt pr',h:tb()+
+  '<div class="body"><div><h2 class="h1" style="font-weight:400">Bikin deck <b style="font-weight:800">LANGSUNG</b> dari folder project</h2>'+
+  '<div class="steps3"><p><b>1</b>Buka OpenCode di folder project, mode Build</p><p><b>2</b>Siapkan prompt</p><p><b>3</b>Selama proses. Jika AI bertanya, jawab terlebih dulu</p><p><b>4</b>Buka draf untuk cek langsung</p></div></div>'+
+  '<div class="card"><div class="top"><span>CONTOH PROMPT</span><button class="cp" data-i="0">Salin prompt</button></div><pre tabindex="0">'+esc(MAIN)+'</pre></div></div>'},
+ {c:'lt',h:tb()+'<div class="body"><p class="kick">Tips: isi per slide</p><h2 class="h1">Intinya aja</h2>'+
+  '<div class="vs"><div class="bad"><p class="lab">KURANG MENJELASKAN ISI</p><p class="t">Saat ini teknologi berkembang pesat</p><p class="t">Sinkronisasi cloud berbasis API real-time dan enkripsi end-to-end AES-256</p><p class="t">Fitur pencarian canggih, super cepat, dan sangat akurat untuk memudahkan hidup</p></div>'+
+  '<div class="good"><p class="lab">LEBIH DIRECT DAN JELAS</p><p class="t">Notulensi rapat di desa sering terabaikan</p><p class="t">Sekdes dapat melihat catatan rapat dari HP maupun laptop kapan saja secara otomatis</p><p class="t">Cari dokumen lama dalam hitungan detik dengan filter berdasarkan tanggal atau kata kunci</p></div></div></div>'},
 
- section(1,'Rapikan','hasilnya',['Draf pertama','Prompt pendek','Cek ulang']),
- {c:'lt',h:tb('02 · RAPIKAN')+'<div class="body"><p class="kick">Draf pertama AI jarang langsung jadi</p><h2 class="h1">Sebelum dan <span class="it">sesudah.</span></h2>'+
+ section(1,'Rapikan<br>Deck'),
+ {c:'lt',h:tb()+'<div class="body"><p class="kick">Tips: kunci hasil AI yang baik adalah iterasi</p><h2 class="h1">Before and After</h2>'+
   '<div class="cmp"><div class="bad"><p class="lab"><span>DRAF PERTAMA</span><span>SLIDE 1</span></p>'+
-  '<div class="mini m1"><h3>Latar Belakang</h3><ul><li>Desa memiliki banyak data warga yang perlu dikelola dengan baik</li><li>Pengelolaan data secara manual kurang efisien dan rawan kesalahan</li><li>Aplikasi kami sudah dipakai <u>5.000 warga</u></li><li>Digitalisasi merupakan langkah penting menuju desa maju</li><li>Teknologi AI dapat meningkatkan efisiensi pelayanan publik</li><li>Diperlukan solusi yang inovatif dan berkelanjutan</li></ul></div>'+
-  '<div class="why"><p>Judulnya nggak bilang apa-apa</p><p>Teks kekecilan, kebanyakan</p><p>Angkanya karangan AI</p></div></div>'+
+  '<div class="mini m1"><h3>Latar Belakang</h3><ul><li>Desa memiliki banyak data warga yang perlu dikelola dengan baik</li><li>Pengelolaan data manual kurang efisien</li><li>Aplikasi kami sudah dipakai <u>5.000 warga</u></li><li>Digitalisasi adalah langkah penting menuju desa maju</li></ul></div>'+
+  '<div class="why"><p>Polosan</p><p>Bahasa terlalu AI slop</p><p>Kebanyakan teks</p><p>Angkanya halu</p></div></div>'+
   '<div class="good"><p class="lab"><span>SETELAH DIRAPIKAN</span><span>SLIDE 1</span></p>'+
-  '<div class="mini m2"><div><h3>Rekap bantuan desa masih ditulis tangan</h3><p>Sekdes ngecek satu-satu tiap bulan. Kami ngobrol sama 2 perangkat desa.</p><span class="tag">Masih simulasi</span></div><div class="shot">SCREENSHOT:<br>buku rekap bantuan</div></div>'+
-  '<div class="why"><p>Judulnya langsung masalah</p><p>Satu gambar asli</p><p>Statusnya disebut</p></div></div></div></div>'},
- {c:'lt',h:tb('02 · RAPIKAN')+'<div class="body"><p class="kick">Lanjut di sesi OpenCode yang sama</p><h2 class="h1">Prompt pendek <span class="it">buat benerin.</span></h2>'+
+  '<div class="mini m2"><div><h3>Rekap bantuan desa masih ditulis tangan</h3><p>Sekdes ngecek satu-satu tiap bulan.</p></div><div class="shot">SCREENSHOT:<br>buku rekap bantuan</div></div>'+
+  '<div class="why"><p>Adjusted branding</p><p>Komunikasi lebih direct</p><p>Menyertakan gambar asli (screenshot, dsb)</p></div></div></div></div>'},
+ {c:'lt',h:tb()+'<div class="body"><p class="kick">Di sesi OpenCode yang sama</p><h2 class="h1">Minta tolong AI-nya sendiri untuk merevisi</h2>'+
   '<div class="fx">'+FX.map(([t,p],i)=>'<div><p><b>'+t+'</b>'+esc(p)+'</p><button class="cp2" data-i="'+(i+1)+'">Salin</button></div>').join('')+'</div></div>'},
- {c:'lt',h:tb('02 · RAPIKAN · CADANGAN')+'<div class="body"><p class="kick">Kredit OpenRouter habis?</p><h2 class="h1">Pakai <span class="it">Gemini.</span></h2>'+
-  rows([['Upload','README, catatan, screenshot ke gemini.google.com. Jangan ada API key.'],['Tempel','prompt utama. Ganti “folder ini” jadi “file yang saya lampirkan”.'],['Simpan','minta kode HTML-nya ditulis di chat, salin ke file deck.html di folder pitch/.']])+
-  note('Biar hemat kredit: jalanin prompt utama dan semua prompt pendek di satu sesi OpenCode.')+'</div>'},
+ {c:'lt',h:tb()+'<div class="body"><p class="kick">Waduh credits OpenRouter habis, gimanaaa</p><h2 class="h1">Alternatif Tools</h2>'+
+  '<p class="mono">Tools apapun bisa digunakan untuk membuat deck (berbasis image, web, atau ppt): ChatGPT, Claude, Gemini, NotebookLM, dsb</p>'+
+  rows([['Upload','<strong>Tidak harus selalu upload keseluruhan codebase.</strong> README dan catatan tekstual dalam format MD, screenshot dan gambar lain. Jangan upload API key/data sensitif lainnya.'],['Sesuaikan prompt','Ubah beberapa kata seperti “this folder” jadi “the attached files”.'],['Simpan','Sesuaikan dengan tool yang digunakan, minta kode HTML-nya ditulis di chat, salin ke file deck.html. Atau jika tool mendukung, langsung download deck dalam format PDF/PPT.']])+'</div>'},
 
- section(2,'Siap','tampil',['F11','Simpan PDF','Cadangan']),
- {c:'lt',h:tb('03 · SIAP TAMPIL')+'<div class="body"><p class="kick">Laptop panitia bisa beda sama punya kalian</p><h2 class="h1">Simpan, terus <span class="it">bikin cadangan.</span></h2>'+
-  rows([['Presentasi','buka pitch/deck.html di Chrome, tekan F11, pindah pakai panah'],['PDF','Ctrl+P, pilih Save as PDF, Landscape, centang Background graphics'],['Screenshot','tiap slide, buat jaga-jaga kalau file-nya nggak kebuka'],['Demo','rekam video pendek demonya, kalau internet di lokasi lemot'],['Bawa','simpan di Google Drive dan flashdisk']])+'</div>'},
- {c:'lt',h:tb('03 · SIAP TAMPIL')+'<div class="body"><h2 class="h1">Cek dulu. <span id="cnt">0/10</span></h2>'+
-  '<div class="cl">'+['Deck maks. 5 slide, ringkasan udah ada','Pitch plus demo pas 5 menit','Masalahnya udah dicek ke orangnya','Ada bukti AI: prompt, output, perbaikan','Yang dites dan yang simulasi udah disebut','Nggak ada angka atau klaim karangan','Nggak ada API key di deck, screenshot, repo','Data pribadi cuma data contoh','Huruf kebaca dari belakang ruangan','Ada cadangan: PDF, screenshot, video']
-   .map(t=>'<button aria-pressed="false">'+t+'</button>').join('')+'</div></div>'},
+ section(2,'Final<br>Polish'),
+ {c:'lt ev',h:tb()+'<div class="body"><p class="kick">Buka sesi baru, jangan sesi yang bikin deck</p><h2 class="h1">Evaluasi Akhir</h2>'+
+  '<div class="evg"><div class="evl">'+
+   '<div class="evr"><b>Evaluasi</b><div><span>Minta AI nilai deck pakai kriteria juri: skor tiap poin, alasannya, dan 3 hal yang paling perlu dibenerin.</span><p class="ep"><code>Act as a hackathon judge. Score the deck 1-5 on each judging point…</code><button class="cp2" data-i="'+(FX.length+1)+'">Salin</button></p></div></div>'+
+   '<div class="evr"><b>Red team</b><div><span>Minta AI jadi juri yang skeptis dan cari pertanyaan paling susah.</span><p class="ep"><code>Act as a skeptical judge… Give us the 5 hardest questions…</code><button class="cp2" data-i="'+(FX.length+2)+'">Salin</button></p></div></div>'+
+   '<div class="evr"><b>Latihan</b><div><span>Pitch + demo pakai timer, maks 5 menit. Lewat? Potong slide yang paling lemah.</span></div></div>'+
+   '<div class="evr"><b>Jawaban</b><div><span>Siapin jawaban singkat buat pertanyaan red team, pakai data yang beneran ada.</span></div></div>'+
+   '<div class="evr"><b>Simpan PDF</b><div><span>Ctrl+P → Save as PDF, Landscape, centang Background graphics.</span></div></div>'+
+  '</div><div class="evs">'+
+   '<p class="evh">Red team itu apa?</p><p class="evt">Sengaja nyerang pitch sendiri dari sudut pandang juri yang skeptis, biar lubangnya ketemu duluan sebelum juri yang nemu.</p>'+
+   '<p class="evh">Biar hasilnya jujur</p><ul>'+
+   '<li>Pakai sesi baru. AI yang bikin deck cenderung muji hasilnya sendiri.</li>'+
+   '<li>Kasih kriterianya, minta skor + alasan yang nunjuk ke slide.</li>'+
+   '<li>Kalau bisa, coba juga di tool lain (Gemini, ChatGPT) biar dapat sudut pandang beda.</li>'+
+   '<li>Jangan dibantah. Catat, lalu benerin deck atau siapin jawabannya.</li></ul>'+
+  '</div></div></div>'},
+ {c:'lt',h:tb()+'<div class="body"><h2 class="h1">Simpan dan Bikin Backup</h2>'+
+  rows([['Presentasi','Kondisi laptop berbeda-beda saat membuka web (Presentasi HTML). Cadangkan presentasi dalam bentuk berbeda (PDF, PPT, dsb)'],['Demo','Rekam video pendek demonya, berjaga-jaga jika terjadi force-majeure'],['Backup','simpan di cloud (Google Drive, OneDrive, dsb) dan local (laptop lain, hp, penyimpanan eksternal, dsb)']])+'</div>'},
+ {c:'lt',h:tb()+'<div class="body"><h2 class="h1">Gunakan Checklist untuk Membantu</h2>'+
+  '<div class="cl">'+['Slides Deck + ringkasan','Durasi Pitch plus demo pas 5 menit','Problem desa udah dicek ke sumber kredibel','Ada prove AI usage: prompt, output, perbaikan','Nggak ada angka atau klaim karangan/halu/placeholder','Nggak ada API key di deck, screenshot, repo','Data pribadi sudah anonim/diganti data dummy','Ada backup: PDF, screenshot, video','Keseluruhan deck dapat terbaca dengan jelas']
+   .map(t=>'<button aria-pressed="false">'+t+'</button>').join('')+'<p class="own" title="Tambah checklist versi tim kalian">...</p></div></div>'},
  {c:'dk end',h:'<div class="dots" aria-hidden="true"></div>'+tb('PENUTUP',1)+
-  '<div class="wrap"><h2>Sampai ketemu</h2><p class="it big2">di panggung.</p><p class="lead">Semua prompt ada di link ini. Buka lagi kapan aja.</p></div>'},
+  '<div class="wrap"><h2>Terima Kasih</h2><p class="bye">Sampai jumpa di sesi penjurian</p></div>'},
 ];
 
 const box=$('slides'),N=S.length;
@@ -379,7 +432,7 @@ function copy(t){if(navigator.clipboard&&isSecureContext)return navigator.clipbo
 box.addEventListener('click',e=>{const b=e.target.closest('.cp,.cp2');
  if(b){const lbl=b.textContent;copy(ALL[+b.dataset.i]).then(()=>{b.textContent='Tersalin';b.classList.add('ok')},()=>{b.textContent='Salin manual'}).finally(()=>setTimeout(()=>{b.textContent=lbl;b.classList.remove('ok')},2400));return}
  const c=e.target.closest('.cl button');if(c){c.setAttribute('aria-pressed',c.getAttribute('aria-pressed')!='true');
-  const n=box.querySelectorAll('.cl button[aria-pressed=true]').length;$('cnt').textContent=n==10?'Siap!':n+'/10'}});
+}});
 go((+(location.hash.slice(1))||1)-1);
 })();
 </script></body></html>
